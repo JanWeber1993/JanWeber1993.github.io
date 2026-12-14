@@ -49,7 +49,7 @@ img{max-width:100%}
 .hero .role{color:#8fb0ff;margin:20px 0 18px;font-size:16px;font-weight:500}
 .hero .lead{color:#c4c8d2;max-width:62ch;font-size:17.5px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;font-size:15.5px;text-decoration:none;background:var(--blue);color:#fff;border:0;cursor:pointer;font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;line-height:1.25;border-radius:8px;font-weight:600;font-size:15.5px;text-decoration:none;background:var(--blue);color:#fff;border:0;cursor:pointer;font-family:inherit}
 .btn:hover{filter:brightness(1.1)}
 .btn.o{background:transparent;color:inherit;border:1.5px solid currentColor;opacity:.9}
 .status{display:flex;align-items:center;gap:10px;color:#9ba1b0;font-size:14.5px;margin-top:26px;padding-bottom:clamp(36px,5vw,72px)}

@@ -30,7 +30,7 @@ if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(e
 const sim=$('#sim');
 if(sim){const st={r:.03,a:60};const loc=document.documentElement.lang==='de'?'de-DE':'en-GB';
  const draw=()=>{const lost=10*st.a,out=Math.floor((28800-lost)/150),good=Math.round(out*(1-st.r));
-  $('#fpy').textContent=(100*(1-st.r)).toLocaleString(loc,{maximumFractionDigits:0})+' %';$('#fpyb').style.width=(100*(1-st.r))+'%';
+  $('#fpy').textContent=(100*(1-st.r)).toLocaleString(loc,{maximumFractionDigits:0})+'\u00a0%';$('#fpyb').style.width=(100*(1-st.r))+'%';
   $('#good').textContent=good;$('#goodb').style.width=(good/192*100)+'%';
   $('#lost').textContent=(lost/60).toLocaleString(loc,{maximumFractionDigits:1});$('#lostb').style.width=(lost/1800*100)+'%'};
  $$('[data-k]',sim).forEach(b=>b.addEventListener('click',()=>{st[b.dataset.k]=+b.dataset.v;$$(`[data-k="${b.dataset.k}"]`,sim).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));draw()}
