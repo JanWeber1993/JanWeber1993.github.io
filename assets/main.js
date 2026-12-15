@@ -26,14 +26,47 @@ if(det){const mq=matchMedia('(max-width: 760px)'),lanes=$('.lanes');
 // Kennzahlen zählen hoch
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.n,suf=el.textContent.replace(/[0-9]/g,'');const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(end*(1-(1-k)**3))+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});$$('[data-n]').forEach(el=>io.observe(el))}
-// Simulationsmodell (Illustration)
-const sim=$('#sim');
-if(sim){const st={r:.03,a:60};const loc=document.documentElement.lang==='de'?'de-DE':'en-GB';
- const draw=()=>{const lost=10*st.a,out=Math.floor((28800-lost)/150),good=Math.round(out*(1-st.r));
-  $('#fpy').textContent=(100*(1-st.r)).toLocaleString(loc,{maximumFractionDigits:0})+'\u00a0%';$('#fpyb').style.width=(100*(1-st.r))+'%';
-  $('#good').textContent=good;$('#goodb').style.width=(good/192*100)+'%';
-  $('#lost').textContent=(lost/60).toLocaleString(loc,{maximumFractionDigits:1});$('#lostb').style.width=(lost/1800*100)+'%'};
- $$('[data-k]',sim).forEach(b=>b.addEventListener('click',()=>{st[b.dataset.k]=+b.dataset.v;$$(`[data-k="${b.dataset.k}"]`,sim).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));draw()}
+// Process Lab: vereinfachtes Szenariomodell einer Schicht (Illustration, keine realen Daten)
+const lab=$('#lab');
+if(lab){const de=document.documentElement.lang==='de',loc=de?'de-DE':'en-GB',nb=' ';
+ const pc=de?nb+'%':'%',ref={r:3,a:60,e:10,c:150},ids={r:'lr',a:'la',e:'le',c:'lc'},unit={r:pc,a:nb+'s',e:'',c:nb+'s'};
+ const T=de?{same:'wie Referenz',pp:nb+'Pp.',vs:' ggü. Referenz',min:nb+'min'}:{same:'same as reference',pp:nb+'pp',vs:' vs. reference',min:nb+'min'};
+ const f=(n,d=0)=>n.toLocaleString(loc,{minimumFractionDigits:d,maximumFractionDigits:d});
+ const dec=n=>Math.abs(n%1)>1e-9?1:0;
+ const model=v=>{const down=v.e*v.a,gross=Math.floor(Math.max(0,28800-down)/v.c);return{fpy:100-v.r,good:Math.floor(gross*(1-v.r/100)),down:down/60}};
+ const base=model(ref);
+ const delta=(el,d,suf,goodUp)=>{const z=Math.abs(d)<1e-9;el.textContent=z?T.same:(d>0?'+':'−')+f(Math.abs(d),dec(d))+suf+T.vs;el.className=z?'':((d>0)===goodUp?'up':'dn')};
+ const draw=()=>{const v={};for(const k in ids){v[k]=+$('#'+ids[k]).value;$('#'+ids[k]+'_o').textContent=f(v[k],dec(v[k]))+unit[k]}
+  const m=model(v);
+  $('#lfpy').textContent=f(m.fpy,dec(m.fpy))+pc;delta($('#lfpyd'),m.fpy-base.fpy,T.pp,true);
+  $('#lgood').textContent=f(m.good);delta($('#lgoodd'),m.good-base.good,'',true);
+  $('#ldown').textContent=f(m.down,dec(m.down))+T.min;delta($('#ldownd'),m.down-base.down,T.min,false);
+  const sc=Math.max(base.good,m.good,1);$('#lbref').style.width=(100*base.good/sc)+'%';$('#lbsc').style.width=(100*m.good/sc)+'%';
+  $('#lnref').textContent=f(base.good);$('#lnsc').textContent=f(m.good)};
+ for(const k in ids)$('#'+ids[k]).addEventListener('input',draw);
+ $('#lreset').addEventListener('click',()=>{for(const k in ids)$('#'+ids[k]).value=ref[k];draw()});
+ draw()}
+// Demonstrator „Assistenz statt Autopilot“: fiktive, vorbereitete Beispiele, kein KI-Modell
+const demo=$('#demo');
+if(demo){const de=document.documentElement.lang==='de';
+ const X=de?{
+  gap:['Spaltmaß am Beispielbauteil auffällig. Messwert 5,2 mm, Sollbereich 3,5–4,5 mm. Nachprüfung erforderlich.',[['Merkmal','Spaltmaß'],['Beobachtung','Messwert 5,2 mm'],['Sollbereich','3,5–4,5 mm'],['Abweichung','+0,7 mm über der Obergrenze'],['Nächster Schritt','Nachprüfung'],['Ursache','nicht ermittelt',1]]],
+  con:['Steckverbindung bei Sichtprüfung auffällig, Verriegelung nicht eindeutig erkennbar. Funktionsprüfung nicht dokumentiert.',[['Merkmal','Steckverbindung'],['Beobachtung','Verriegelung nicht eindeutig erkennbar'],['Funktionsprüfung','nicht dokumentiert',1],['Nächster Schritt','Fachliche Klärung'],['Ursache','nicht ermittelt',1]]],
+  vis:['Kleine Oberflächenauffälligkeit am Beispielteil. Position markiert, Bewertung offen.',[['Merkmal','Oberfläche'],['Beobachtung','Kleine Auffälligkeit, Position markiert'],['Bewertung','offen',1],['Nächster Schritt','Bewertung nach Prüfanforderung'],['Ursache','nicht ermittelt',1]]]}
+ :{
+  gap:['Gap at the example part out of range. Measured 5.2 mm, target range 3.5–4.5 mm. Re-check required.',[['Feature','Gap'],['Observation','Measured 5.2 mm'],['Target range','3.5–4.5 mm'],['Deviation','+0.7 mm above the upper limit'],['Next step','Re-check'],['Root cause','not established',1]]],
+  con:['Connector conspicuous in visual inspection, locking not clearly visible. Functional check not documented.',[['Feature','Connector'],['Observation','Locking not clearly visible'],['Functional check','not documented',1],['Next step','Technical clarification'],['Root cause','not established',1]]],
+  vis:['Small surface anomaly on the example part. Position marked, assessment open.',[['Feature','Surface'],['Observation','Small anomaly, position marked'],['Assessment','open',1],['Next step','Assess against inspection requirements'],['Root cause','not established',1]]]};
+ const T=de?{none:'Noch kein Entwurf erstellt.',s0:'○ Zuerst den Entwurf erstellen',s1:'○ Entwurf erstellt · Abgleich durch einen Menschen ausstehend',s2:'✓ Abgleich bestätigt · keine automatische Bauteilfreigabe'}
+  :{none:'No draft created yet.',s0:'○ Create the draft first',s1:'○ Draft created · human review pending',s2:'✓ Review confirmed · no automatic part release'};
+ const sel=$('#dsel'),note=$('#dnote'),out=$('#ddraft'),ok=$('#dok'),st=$('#dstat');
+ const status=(t,good)=>{st.textContent=t;st.classList.toggle('ok2',!!good)};
+ const reset=()=>{note.textContent=X[sel.value][0];const p=document.createElement('p');p.className='dempty';p.textContent=T.none;out.replaceChildren(p);ok.checked=false;ok.disabled=true;status(T.s0)};
+ $('#dgo').addEventListener('click',()=>{const dl=document.createElement('dl');dl.className='dfields';
+  X[sel.value][1].forEach(([k,v,o],i)=>{const row=document.createElement('div');row.style.setProperty('--i',i);const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;if(o)dd.className='open';row.append(dt,dd);dl.append(row)});
+  out.replaceChildren(dl);ok.disabled=false;ok.checked=false;status(T.s1)});
+ ok.addEventListener('change',()=>status(ok.checked?T.s2:T.s1,ok.checked));
+ sel.addEventListener('change',reset);reset()}
 // Kontaktformular: sendet die Nachricht über Web3Forms direkt an mein Postfach.
 // Vorher wird die Absenderadresse geprüft: Schreibweise, Wegwerf-Anbieter und ob die Domain E-Mails empfangen kann.
 const f=$('#cform');
