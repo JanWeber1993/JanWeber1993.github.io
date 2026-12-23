@@ -15,7 +15,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/jw.svg">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=17">
+<link rel="stylesheet" href="assets/style.css?v=18">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jan Weber", "url": "https://janweber1993.github.io/", "image": "https://janweber1993.github.io/assets/jan-weber-2026.webp", "sameAs": ["https://www.linkedin.com/in/janweber1993/"], "worksFor": {"@type": "Organization", "name": "Porsche AG"}, "address": {"@type": "PostalAddress", "addressRegion": "Baden-Württemberg", "addressCountry": "DE"}, "knowsLanguage": ["de", "en"]}</script>
 </head>
 <body id="top">
@@ -190,6 +190,37 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
       <p><a href="assets/pruefdaten.zip" download>Daten mit Python- und SQL-Auswertung herunterladen (ZIP)</a></p></div></div></div></details>
     <p class="shut"><button type="button">Projekt schließen</button></p>
   </div></div>
+  <article class="card mini" id="projekt-5">
+    <img src="assets/projekt-5.webp" width="1024" height="508" loading="lazy" alt="Gefrästes Ausgleichsstück mit nummerierten Prüfmerkmalen">
+    <div class="lead"><p class="kind">KI-gestütztes Lernprojekt</p><h3>Prüfplan und FMEA</h3>
+      <p>Was muss an einem Frästeil wie oft geprüft werden?</p>
+      <p class="key">Ein hohes Risiko steckt in unserer eigenen Zeichnung: Ein Maß fehlt.</p>
+      <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-5" data-open="Prüfplan ansehen">Prüfplan ansehen</button></div>
+  </article>
+  <div class="panel" id="panel-5" role="region" aria-labelledby="projekt-5" hidden><div class="body">
+    <div class="bench plan">
+      <div class="seg" id="qviews" role="group" aria-label="Ansicht wählen"><button type="button" aria-pressed="true">Prüfplan</button><button type="button" aria-pressed="false">FMEA</button></div>
+      <div class="qview check">
+        <div class="ask" id="feat" aria-live="polite"></div>
+        <svg id="marks" role="group" aria-label="Zeichnung des Ausgleichsstücks mit 13 nummerierten Prüfmerkmalen und einer offenen Stelle"></svg><small>Blaue Punkte sind für die Funktion wichtig, graue weniger. Maße aus unserer Zeichnung, Toleranzen nach deren Angabe „mH“ (ISO 2768 in der Fassung von 1989). Funktion und Prüfumfang sind Annahmen für acht Teile.</small></div>
+      <div class="qview risk" hidden>
+        <div class="ask"><h4 id="risk-name"></h4><p id="risk-say"></p>
+          <div class="rate"><label for="r-b">Bedeutung</label><input type="range" id="r-b" min="1" max="10"><output for="r-b"></output>
+          <label for="r-a">Auftreten</label><input type="range" id="r-a" min="1" max="10"><output for="r-a"></output>
+          <label for="r-e">Entdeckung</label><input type="range" id="r-e" min="1" max="10"><output for="r-e"></output></div>
+          <p class="big" aria-live="polite"><strong id="ap"></strong><br><span id="ap-say"></span></p></div>
+        <div class="ask"><div class="seg" id="state" role="group" aria-label="Stand wählen"></div><ol id="risks"></ol></div>
+        <small>Alle Bewertungen sind Annahmen von 1 (unkritisch) bis 10 (kritisch), auch die nach den Maßnahmen. Bei der Entdeckung heißt 10: kaum zu bemerken. Die Priorität folgt der Logik des AIAG-VDA-Handbuchs von 2019.</small></div>
+    </div>
+    <details class="soft"><summary>Ganzes Projekt lesen</summary><div class="body"><div class="cols">
+      <div><h4>Worum es geht</h4><p>In der Technikerarbeit haben wir das Ausgleichsstück gezeichnet und die Spannvorrichtung berechnet. Offen blieb, wie man die Teile prüft. Prüfplan und FMEA sind nachträglich mit KI-Unterstützung entstanden.</p>
+      <h4>Wie viel wird geprüft?</h4><p>Acht Teile sind zu wenig für eine Stichprobe mit Statistik. Deshalb werden Funktionsmaße an jedem Teil geprüft und die Außenmaße am ersten und letzten. Die übrige Kontur wird einmal vollständig gemessen, bevor die Serie startet.</p>
+      <h4>Womit wird geprüft?</h4><p>Als Faustregel soll die Messunsicherheit höchstens ein Zehntel der Toleranz betragen. Bei der Dicke mit ±0,1&nbsp;mm sind das 0,02&nbsp;mm. Dafür braucht es eine Bügelmessschraube, bei den meisten anderen Maßen genügt der Messschieber.</p></div>
+      <div><h4>Was dabei herauskam</h4><p><b>Die Zeichnung ist nicht vollständig.</b> Es fehlen ein Höhenmaß an der Schräge, die genaue Legierung und eine Angabe zu den Kanten. Das sollte vor dem ersten Teil geklärt sein.</p><p><b>Die Breite der Aussparung ist zu ungenau festgelegt.</b> Sie ergibt sich nur aus zwei anderen Maßen und dürfte rechnerisch um ±0,6&nbsp;mm schwanken. Für den Sitz der Spannrolle wäre eine eigene Toleranz besser.</p><p><b>Drei von elf Risiken haben hohe Priorität.</b> Mit den Maßnahmen wäre es nach der Schätzung keines mehr.</p>
+      <h4>Grenzen</h4><p>Der Plan wurde nicht an echten Teilen erprobt. Eine FMEA entsteht normalerweise im Team mit Konstruktion, Fertigung und Qualität, die Bewertungen hier sind nur ein Ausgangspunkt.</p>
+      <p><a href="assets/pruefplan-fmea.xlsx" download>Prüfplan und FMEA herunterladen (Excel)</a></p></div></div></div></details>
+    <p class="shut"><button type="button">Projekt schließen</button></p>
+  </div></div>
   <article class="card mini" id="projekt-7">
     <img src="assets/projekt-7.webp" width="1024" height="508" loading="lazy" alt="Handnotiz „Kratzer Deckel links“, daneben die geordnete Meldung mit zwei rot markierten Lücken">
     <div class="lead"><p class="kind">KI-gestütztes Lernprojekt</p><h3>Assistent für Abweichungs&shy;meldungen</h3>
@@ -295,8 +326,10 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
     <small>Ihre Nachricht geht über den Formulardienst Web3Forms an mein Postfach. Mehr dazu unter <a href="datenschutz.html#formular">Datenschutz</a>.</small></form>
   <p class="end"><span>© 2026 Jan Weber</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz &amp; Bilder</a><a href="#top">Nach oben</a></p>
 </div></footer>
-<script src="assets/app.js?v=17"></script>
-<script src="assets/assistent.js?v=17"></script>
-<script src="assets/licht.js?v=17"></script>
+<script src="assets/app.js?v=18"></script>
+<script src="assets/pruefplan-daten.js?v=18"></script>
+<script src="assets/pruefplan.js?v=18"></script>
+<script src="assets/assistent.js?v=18"></script>
+<script src="assets/licht.js?v=18"></script>
 </body>
 </html>

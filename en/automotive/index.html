@@ -14,7 +14,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
 </script>
 <link rel="icon" type="image/svg+xml" href="../../assets/jw.svg">
 <link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css?v=17">
+<link rel="stylesheet" href="../../assets/style.css?v=18">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jan Weber", "url": "https://janweber1993.github.io/", "image": "https://janweber1993.github.io/assets/jan-weber-2026.webp", "sameAs": ["https://www.linkedin.com/in/janweber1993/"], "worksFor": {"@type": "Organization", "name": "Porsche AG"}, "address": {"@type": "PostalAddress", "addressRegion": "Baden-Württemberg", "addressCountry": "DE"}, "knowsLanguage": ["de", "en"]}</script>
 </head>
 <body id="top">
@@ -189,6 +189,37 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
       <p><a href="../../assets/pruefdaten.zip" download>Download the data with Python and SQL analysis (ZIP)</a></p></div></div></div></details>
     <p class="shut"><button type="button">Close project</button></p>
   </div></div>
+  <article class="card mini" id="projekt-5">
+    <img src="../../assets/projekt-5.webp" width="1024" height="508" loading="lazy" alt="Milled spacer with numbered inspection features">
+    <div class="lead"><p class="kind">AI-assisted learning project</p><h3>Inspection plan and FMEA</h3>
+      <p>What needs checking on a milled part, and how often?</p>
+      <p class="key">One high risk is in our own drawing: a dimension is missing.</p>
+      <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-5" data-open="View the plan">View the plan</button></div>
+  </article>
+  <div class="panel" id="panel-5" role="region" aria-labelledby="projekt-5" hidden><div class="body">
+    <div class="bench plan">
+      <div class="seg" id="qviews" role="group" aria-label="Choose a view"><button type="button" aria-pressed="true">Inspection plan</button><button type="button" aria-pressed="false">FMEA</button></div>
+      <div class="qview check">
+        <div class="ask" id="feat" aria-live="polite"></div>
+        <svg id="marks" role="group" aria-label="Drawing of the spacer with 13 numbered inspection features and one open point"></svg><small>Blue points matter for the function, grey ones less so. Dimensions come from our drawing, tolerances from its “mH” note (ISO 2768, 1989 edition). Function and inspection scope are assumptions for eight parts.</small></div>
+      <div class="qview risk" hidden>
+        <div class="ask"><h4 id="risk-name"></h4><p id="risk-say"></p>
+          <div class="rate"><label for="r-b">Severity</label><input type="range" id="r-b" min="1" max="10"><output for="r-b"></output>
+          <label for="r-a">Occurrence</label><input type="range" id="r-a" min="1" max="10"><output for="r-a"></output>
+          <label for="r-e">Detection</label><input type="range" id="r-e" min="1" max="10"><output for="r-e"></output></div>
+          <p class="big" aria-live="polite"><strong id="ap"></strong><br><span id="ap-say"></span></p></div>
+        <div class="ask"><div class="seg" id="state" role="group" aria-label="Choose a state"></div><ol id="risks"></ol></div>
+        <small>All ratings are assumptions from 1 (uncritical) to 10 (critical), including those after the actions. For detection, 10 means very hard to notice. The priority follows the logic of the 2019 AIAG & VDA handbook.</small></div>
+    </div>
+    <details class="soft"><summary>Read the full project</summary><div class="body"><div class="cols">
+      <div><h4>What it is about</h4><p>In the technician project we drew the spacer and calculated the clamping fixture. How to inspect the parts was left open. The inspection plan and FMEA were added later with AI assistance.</p>
+      <h4>How much is checked?</h4><p>Eight parts are too few for statistical sampling. Functional dimensions are therefore checked on every part and outer dimensions on the first and last. The remaining contour is measured in full once before the batch starts.</p>
+      <h4>Which gauge is used?</h4><p>As a rule of thumb, measurement uncertainty should be no more than a tenth of the tolerance. For the thickness at ±0.1&nbsp;mm, that is 0.02&nbsp;mm. This takes a micrometer, while a calliper is enough for most other dimensions.</p></div>
+      <div><h4>What came out of it</h4><p><b>The drawing is incomplete.</b> A height dimension on the slope, the exact alloy and a note on the edges are missing. This should be settled before the first part is made.</p><p><b>The recess width is defined too loosely.</b> It only results from two other dimensions and could vary by ±0.6&nbsp;mm on paper. A tolerance of its own would be better for seating the tension roller.</p><p><b>Three of eleven risks have high priority.</b> By this estimate, the actions would leave none.</p>
+      <h4>Limitations</h4><p>The plan has not been tried on real parts. An FMEA is normally done by a team from design, production and quality, so the ratings here are only a starting point.</p>
+      <p><a href="../../assets/pruefplan-fmea.xlsx" download>Download the inspection plan and FMEA (Excel, in German)</a></p></div></div></div></details>
+    <p class="shut"><button type="button">Close project</button></p>
+  </div></div>
   <article class="card mini" id="projekt-7">
     <img src="../../assets/projekt-7-en.webp" width="1024" height="508" loading="lazy" alt="Handwritten note “Scratch cover left” next to the structured report with two gaps marked in red">
     <div class="lead"><p class="kind">AI-assisted learning project</p><h3>Deviation report assistant</h3>
@@ -294,8 +325,10 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
     <small>Your message reaches my inbox via the form service Web3Forms. See <a href="../../en/privacy.html?automotive#form">Privacy</a> for details.</small></form>
   <p class="end"><span>© 2026 Jan Weber</span><a href="../../en/legal-notice.html?automotive">Legal notice</a><a href="../../en/privacy.html?automotive">Privacy &amp; images</a><a href="#top">Back to top</a></p>
 </div></footer>
-<script src="../../assets/app.js?v=17"></script>
-<script src="../../assets/assistent.js?v=17"></script>
-<script src="../../assets/licht.js?v=17"></script>
+<script src="../../assets/app.js?v=18"></script>
+<script src="../../assets/pruefplan-daten.js?v=18"></script>
+<script src="../../assets/pruefplan.js?v=18"></script>
+<script src="../../assets/assistent.js?v=18"></script>
+<script src="../../assets/licht.js?v=18"></script>
 </body>
 </html>
