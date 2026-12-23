@@ -51,7 +51,7 @@ cards.forEach(p => {
     scrollBy({top: p.card.getBoundingClientRect().top - before, behavior: 'instant'});
     project(p, open);
     slide(p.panel, open, !p.panel.hidden, v => { p.panel.hidden = !v; });
-    if (open) scrollTo({top: scrollY + p.panel.getBoundingClientRect().top - Math.min(260, innerHeight * .3), behavior: still ? 'instant' : 'smooth'});
+    if (open) scrollTo({top: scrollY + p.panel.getBoundingClientRect().top - Math.max($('header').offsetHeight + 8, Math.min(260, innerHeight * .3, innerHeight - p.panel.querySelector('.body').scrollHeight - 44)), behavior: still ? 'instant' : 'smooth'});
   };
   p.btn.addEventListener('click', toggle);
   p.panel.querySelector('.shut button').addEventListener('click', () => { toggle(); p.card.scrollIntoView({behavior: still ? 'instant' : 'smooth'}); p.btn.focus({preventScroll: true}); });
