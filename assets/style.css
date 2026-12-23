@@ -324,7 +324,7 @@ form .btn{justify-self:start;margin-top:0.875rem}
 @media(min-width:1001px) and (min-aspect-ratio:5/4){.card>img{height:clamp(5.5rem,91.6svh - 33.4rem,24rem)}}
 @media(min-width:1001px) and (max-width:1199px) and (min-aspect-ratio:5/4){.card>img{height:clamp(5.5rem,91.6svh - 37rem,24rem)}}
 
-/* Fünftes Projekt: Prüfplan und FMEA. Bei fünf oder sechs Karten drei nebeneinander, sonst vier. */
+/* Fünftes Projekt: Prüfplan und FMEA. */
 .plan #qviews{grid-column:1/-1}.qview{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:1rem}.qview[hidden]{display:none}.risk{scroll-margin-top:5.25rem}
 #marks{width:100%;max-height:34rem}#marks .part{fill:var(--soft);stroke:var(--blue);stroke-width:.7}
 .mark{cursor:pointer;outline:none}.mark .dot{fill:var(--steel);stroke:var(--card);stroke-width:.5;transition:r .2s}.mark.main .dot{fill:var(--bluef)}.mark.open .dot{fill:var(--red)}
@@ -336,9 +336,28 @@ form .btn{justify-self:start;margin-top:0.875rem}
 #risks button:hover{background:var(--soft)}#risks [aria-pressed=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--blue)}
 #risks .bae{color:var(--mut);font-size:.875rem;font-variant-numeric:tabular-nums;white-space:nowrap}#risks b{padding:.125rem .5rem;border-radius:3px;text-align:center;font-size:.875rem;font-weight:620;box-shadow:inset 0 0 0 1.5px var(--rule)}
 #risks .H{background:var(--red);color:var(--card);box-shadow:none}#risks .M{box-shadow:inset 0 0 0 1.5px var(--ink)}#ap.H{color:var(--red)}
-@media(min-width:1001px){.cards:has(>.card:nth-of-type(5)):not(:has(>.card:nth-of-type(7))){grid-template-columns:repeat(3,1fr)}.picks button{hyphens:manual}}
-@media(min-width:1001px) and (max-width:1199px){.projects:has(.card:nth-of-type(5)) .picks button{padding-inline:.375rem;font-size:.875rem}}
-@media(min-width:1001px) and (max-width:1399px){.projects:has(.card:nth-of-type(6)) .picks{gap:4px}.projects:has(.card:nth-of-type(6)) .picks button{padding-inline:.375rem;font-size:.875rem}}
 @media(min-width:1001px) and (min-aspect-ratio:5/4){#marks{height:clamp(17.5rem,100svh - 25rem,36rem);max-height:none}#risks button{min-height:clamp(2.125rem,4.4svh,2.75rem)}.rate input{height:2.25rem}}
 @media(max-width:1000px){#marks{order:-1}}
 @media(max-width:700px){#risks button{grid-template-columns:1fr 5rem;gap:.125rem .75rem}#risks .bae{grid-area:2/1}#risks b{grid-area:1/2/3/3}}
+
+/* Bei fünf oder sechs Projektkarten drei nebeneinander, sonst vier */
+@media(min-width:1001px){.cards:has(>.card:nth-of-type(5)):not(:has(>.card:nth-of-type(7))){grid-template-columns:repeat(3,1fr)}.picks button{hyphens:manual}}
+@media(min-width:1001px) and (max-width:1199px){.projects:has(.card:nth-of-type(5)) .picks button{padding-inline:.375rem;font-size:.875rem}}
+@media(min-width:1001px) and (max-width:1399px){.projects:has(.card:nth-of-type(6)) .picks{gap:4px}.projects:has(.card:nth-of-type(6)) .picks button{padding-inline:.375rem;font-size:.875rem}}
+
+/* Assistent für Abweichungsmeldungen */
+.assist textarea,.assist input{width:100%;min-height:2.75rem;padding:.5rem .75rem;border:1px solid #6b7583;border-radius:4px;background:var(--card)}
+.assist textarea{resize:vertical;font-size:1.1875rem;line-height:1.35}
+#a-hints{display:grid;gap:.5rem}#a-hints li{padding-left:.875rem;border-left:3px solid var(--blue);line-height:1.4}
+#a-fields{display:grid;gap:.375rem}#a-fields>div{display:grid;grid-template-columns:5.5rem 1fr 9.5rem;gap:.25rem .875rem;align-items:center}
+#a-fields span{font-size:.9375rem;line-height:1.25;color:var(--mut);overflow-wrap:anywhere}#a-fields .miss span{color:var(--red);font-weight:620}#a-fields .miss input{border-color:var(--red)}
+#a-msg{white-space:pre-line;padding:.875rem 1.125rem;border-radius:4px;background:var(--soft);line-height:1.45;overflow-wrap:anywhere}#a-msg::first-line{font-weight:680}
+.assist .acts{margin-top:0;align-items:center}#a-log{display:grid;gap:.125rem;line-height:1.4;overflow-wrap:anywhere}#a-log span{color:var(--mut);font-size:.9375rem}
+.vs{width:100%;border-collapse:collapse;margin:.75rem 0;font-variant-numeric:tabular-nums}.vs th,.vs td{padding:.5rem .5rem .5rem 0;border-top:1px solid var(--rule);text-align:right;font-weight:400}.vs th:first-child{text-align:left}.vs thead th{border:0;font-weight:650}
+@media(max-width:700px){#a-fields>div{grid-template-columns:1fr auto}#a-fields input{grid-row:2;grid-column:1/-1}#a-fields span{text-align:right}}
+@media(min-width:1001px) and (min-aspect-ratio:5/4){.assist textarea,.assist input{min-height:clamp(2.125rem,4.6svh,2.75rem);padding-block:.25rem}#a-msg{padding-block:.625rem}}
+
+/* Projektleiste ab sechs Projekten: Kein Wort läuft aus seinem Knopf */
+@media(min-width:1001px){.picks button{min-width:min-content}}
+@media(min-width:1001px) and (max-width:1599px){.projects:has(.card:nth-of-type(6)) .picks{gap:4px}.projects:has(.card:nth-of-type(6)) .picks button{padding-inline:.5rem;font-size:.875rem}}
+@media(min-width:1001px) and (max-width:1199px){.projects:has(.card:nth-of-type(6)) .picks button{padding-inline:.375rem;font-size:.8125rem}}

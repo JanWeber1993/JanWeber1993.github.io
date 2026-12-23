@@ -4,7 +4,7 @@
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 
-const version = 15;
+const version = 16;
 const pages = [
   ['de', 'index.html', 0, ''], ['de', 'automotive/index.html', 1, '../'],
   ['en', 'en/index.html', 0, '../'], ['en', 'en/automotive/index.html', 1, '../../'],
