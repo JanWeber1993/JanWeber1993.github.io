@@ -95,18 +95,20 @@ if($('#case')){
   $('#case').addEventListener('change',draft);draft();
 }
 if($('#rate')){
-  function estimate(rate,seconds){return Math.floor((8*3600-8*seconds)/120)*(1-rate/100);}
-  const reference=estimate(3,60);
+  // Mittelwerte aus dem Projektbericht (Tabellen 3 und 4), Zeilen: Nacharbeit 1/3/5 %, Spalten: 20/60/180 s
+  const rates=[1,3,5], times=[20,60,180], gap=en?'':' ';
+  const output=[[16.64, 16.6, 16.62], [16.06, 16.11, 16.06], [15.55, 15.59, 15.53]], yields=[[99.21, 99.08, 99.01], [96.93, 97.21, 96.75], [94.84, 95.38, 95.07]];
+  const two=v=>v.toFixed(2).replace('.',en?'.':',');
   function simulate(){
-    const rate=Number($('#rate').value),seconds=Number($('#time').value);
-    const count=estimate(rate,seconds), diff=count-reference;
-    $('#rVal').textContent=rate+' %';$('#tVal').textContent=seconds+' s';
-    $('#ref').textContent=number(reference);$('#alt').textContent=number(count);
-    $('#refBar').style.width=reference/240*100+'%';$('#altBar').style.width=count/240*100+'%';
-    $('#values').textContent=tr('Differenz ','Difference ')+(diff>0?'+':'')+number(diff)+' · FPY '+(100-rate)+' % · '+tr('Stillstand ','Downtime ')+(seconds*8/60)+' min';
+    const q=Number($('#rate').value), t=Number($('#time').value), diff=Math.round(100*(output[q][t]-output[1][1]))/100;
+    $('#rVal').textContent=rates[q]+gap+'%';$('#tVal').textContent=times[t]+' s';
+    $('#rate').setAttribute('aria-valuetext',rates[q]+' %');$('#time').setAttribute('aria-valuetext',times[t]+' s');
+    $('#alt').textContent=two(output[q][t])+tr(' Stück pro Stunde',' units per hour');
+    $('#values').textContent=(q===1&&t===1?tr('Vergleichsszenario','Reference scenario'):tr('Differenz ','Difference ')+(diff>0?'+':diff<0?'−':'')+two(Math.abs(diff)))+' · FPY '+two(yields[q][t])+gap+'%';
+    all('.pt').forEach(p=>p.classList.toggle('on',Number(p.dataset.q)===q&&Number(p.dataset.t)===t));
   }
   ['#rate','#time'].forEach(s=>$(s).addEventListener('input',simulate));
-  $('#reset').addEventListener('click',()=>{$('#rate').value=3;$('#time').value=60;simulate();});
+  all('.pt').forEach(p=>p.addEventListener('click',()=>{$('#rate').value=p.dataset.q;$('#time').value=p.dataset.t;simulate();}));
   simulate();
 }
 if($('#duration')){

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulating an assembly cell | Jan Weber</title>
-<meta name="description" content="How do rework and response times affect throughput? I analysed the scenarios statistically in Excel.">
+<meta name="description" content="What improves throughput more, less rework or a faster response? In my simulation it was clearly rework.">
 <link rel="canonical" href="https://janweber1993.github.io/en/projects/production-simulation.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Simulating an assembly cell | Jan Weber"><meta property="og:description" content="How do rework and response times affect throughput? I analysed the scenarios statistically in Excel."><meta property="og:url" content="https://janweber1993.github.io/en/projects/production-simulation.html"><meta property="og:image" content="https://janweber1993.github.io/assets/vorschau.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Simulating an assembly cell | Jan Weber"><meta property="og:description" content="What improves throughput more, less rework or a faster response? In my simulation it was clearly rework."><meta property="og:url" content="https://janweber1993.github.io/en/projects/production-simulation.html"><meta property="og:image" content="https://janweber1993.github.io/assets/vorschau.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#080f1c">
 <script>
 (() => {
@@ -24,8 +24,8 @@
 <link rel="alternate" hreflang="de" href="https://janweber1993.github.io/projekte/produktionssimulation.html"><link rel="alternate" hreflang="en" href="https://janweber1993.github.io/en/projects/production-simulation.html">
 <link rel="icon" type="image/svg+xml" href="../../assets/jw.svg">
 <link rel="preload" href="../../assets/inter-700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css?v=4">
-<script defer src="../../assets/app.js?v=4"></script>
+<link rel="stylesheet" href="../../assets/style.css?v=5">
+<script defer src="../../assets/app.js?v=5"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,23 +42,23 @@
 <h2>Less rework or a faster response?</h2>
 <p>A disruption interrupts assembly and some parts require rework. I wanted to understand how these two factors affect throughput and the share of units passing inspection the first time.</p>
 <h3>My contribution</h3>
-<p>I calculated performance metrics from an Excel simulation of an assembly cell, charted the scenarios and interpreted the results. I used two-way analysis of variance (ANOVA) to examine the effects of rework rate, response time to an Andon signal and their interaction.</p>
-<h3>A practical question</h3>
-<p>Does the line stop while staff respond? Only then can that time be counted directly as lost production time. I would check the actual sequence of events before prioritising a change.</p>
-<details><summary>Model assumptions and calculation</summary><p>Assumptions are eight net hours, eight full stops and 120 seconds per unit. Downtime equals eight times the response time. Divide available seconds by 120 and round down to get complete cycles. Multiply by first pass yield to estimate units passing at the first attempt. Rework is separate and no units are scrapped.</p></details></article>
-                <aside class="bench"><p class="eyebrow">Interactive example</p>
-<h2>Compare a shift</h2>
-<p>Eight hours, eight stops and a 120-second cycle. Adjust the two factors below.</p>
+<p>I simulated an assembly cell with two stations, disruptions and rework in Excel. I compared nine scenarios with 20 runs each: 1, 3 and 5% rework, each with an Andon response time of 20, 60 and 180 seconds. I used two-way analysis of variance (ANOVA) to check whether the differences were more than chance.</p>
+<h3>What I found</h3>
+<ol class="findings"><li><strong>Rework costs throughput.</strong><p>When the rework rate rises from 1 to 5%, throughput falls by around 1 unit per hour, or just over 6%. The effect is statistically clear (p &lt; 0.001).</p></li><li><strong>Responding faster made little difference here.</strong><p>Between 20 and 180 seconds, throughput changed by less than 0.1 units per hour. No effect could be demonstrated (p = 0.40).</p></li><li><strong>The two factors do not reinforce each other.</strong><p>Even with a high rework rate, a short response time brought no additional benefit (p = 0.62).</p></li></ol>
+<h3>What I take from it</h3>
+<p>In this cell, quality comes before speed. I would tackle the causes of rework first and standardise the response time at 60 seconds or less, rather than spend a lot of effort pushing it lower.</p><p>This does not transfer directly to other lines. In the model, disruptions only occurred at the first station, while the second was slower on average. At a bottleneck, response time can matter much more.</p>
+<details><summary>Model assumptions</summary><p>1,000 parts per run, with the first 100 excluded as warm-up. Mean processing time is 180 seconds at station 1 and 210 seconds at station 2, with 300 seconds for rework, all with random variation. Disruptions affect 15% of parts. First pass yield (FPY) is the share of parts without rework, so it follows directly from the rework rate.</p></details></article>
+                <aside class="bench"><p class="eyebrow">Simulation results</p>
+<h2>Which factor matters more?</h2>
+<p>Choose a scenario. It is compared with 3% rework and 60 seconds.</p>
+<svg class="plot" viewBox="0 0 378 276" role="img" aria-label="Simulated throughput: about 16.6 units per hour at 1% rework, 16.1 at 3% and 15.6 at 5%, almost unchanged between 20, 60 and 180 seconds response time."><text x="0" y="12">Units per hour</text><path class="grid" d="M34 222H262"/><text x="24" y="226" text-anchor="end">15</text><path class="grid" d="M34 125H262"/><text x="24" y="129" text-anchor="end">16</text><path class="grid" d="M34 28H262"/><text x="24" y="32" text-anchor="end">17</text><text x="70" y="244" text-anchor="middle">20 s</text><text x="150" y="244" text-anchor="middle">60 s</text><text x="230" y="244" text-anchor="middle">180 s</text><text x="150" y="268" text-anchor="middle">Response time</text><path class="ln" d="M70 62.9 L150 66.8 L230 64.9"/><text class="lb" x="272" y="68.9">1% rework</text><g class="pt" data-q="0" data-t="0"><title>1% rework, 20 s: 16.64 ± 0.04</title><path class="ci" d="M70 58.8V67.0"/><circle class="hit" cx="70" cy="62.9" r="20"/><circle class="dot" cx="70" cy="62.9" r="5"/></g><g class="pt" data-q="0" data-t="1"><title>1% rework, 60 s: 16.60 ± 0.07</title><path class="ci" d="M150 59.6V74.0"/><circle class="hit" cx="150" cy="66.8" r="20"/><circle class="dot" cx="150" cy="66.8" r="5"/></g><g class="pt" data-q="0" data-t="2"><title>1% rework, 180 s: 16.62 ± 0.06</title><path class="ci" d="M230 59.2V70.5"/><circle class="hit" cx="230" cy="64.9" r="20"/><circle class="dot" cx="230" cy="64.9" r="5"/></g><path class="ln" d="M70 119.2 L150 114.3 L230 119.2"/><text class="lb" x="272" y="123.2">3% rework</text><g class="pt" data-q="1" data-t="0"><title>3% rework, 20 s: 16.06 ± 0.08</title><path class="ci" d="M70 111.7V126.6"/><circle class="hit" cx="70" cy="119.2" r="20"/><circle class="dot" cx="70" cy="119.2" r="5"/></g><g class="pt" data-q="1" data-t="1"><title>3% rework, 60 s: 16.11 ± 0.08</title><path class="ci" d="M150 106.8V121.9"/><circle class="hit" cx="150" cy="114.3" r="20"/><circle class="dot" cx="150" cy="114.3" r="5"/></g><g class="pt" data-q="1" data-t="2"><title>3% rework, 180 s: 16.06 ± 0.07</title><path class="ci" d="M230 112.9V125.5"/><circle class="hit" cx="230" cy="119.2" r="20"/><circle class="dot" cx="230" cy="119.2" r="5"/></g><path class="ln" d="M70 168.6 L150 164.8 L230 170.6"/><text class="lb" x="272" y="174.6">5% rework</text><g class="pt" data-q="2" data-t="0"><title>5% rework, 20 s: 15.55 ± 0.09</title><path class="ci" d="M70 159.8V177.5"/><circle class="hit" cx="70" cy="168.6" r="20"/><circle class="dot" cx="70" cy="168.6" r="5"/></g><g class="pt" data-q="2" data-t="1"><title>5% rework, 60 s: 15.59 ± 0.10</title><path class="ci" d="M150 154.9V174.7"/><circle class="hit" cx="150" cy="164.8" r="20"/><circle class="dot" cx="150" cy="164.8" r="5"/></g><g class="pt" data-q="2" data-t="2"><title>5% rework, 180 s: 15.53 ± 0.12</title><path class="ci" d="M230 159.0V182.1"/><circle class="hit" cx="230" cy="170.6" r="20"/><circle class="dot" cx="230" cy="170.6" r="5"/></g></svg>
 <label for="rate">Rework rate <output for="rate" id="rVal"></output></label>
-<input id="rate" type="range" min="0" max="15" step="1" value="3">
-<label for="time">Response per stop <output for="time" id="tVal"></output></label>
-<input id="time" type="range" min="0" max="240" step="15" value="60">
-<div class="model" aria-live="polite"><strong>Expected first-pass units</strong>
-<div class="scale">Baseline <b id="ref"></b></div><div class="track"><i id="refBar"></i></div>
-<div class="scale">Scenario <b id="alt"></b></div><div class="track"><i id="altBar"></i></div>
-<p id="values"></p></div>
-<button class="reset" id="reset"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg> Reset</button>
-<small>Illustrative model using expected values. Baseline of 3% and 60 s. No original project results or operational data.</small></aside></div>
+<input id="rate" type="range" min="0" max="2" step="1" value="1">
+<label for="time">Response time <output for="time" id="tVal"></output></label>
+<input id="time" type="range" min="0" max="2" step="1" value="1">
+<div class="model" aria-live="polite"><strong>Throughput in the chosen scenario</strong><p class="big" id="alt"></p><p id="values"></p></div>
+<details><summary>All nine scenarios as a table</summary><table><thead><tr><th scope="col">Rework</th><th scope="col">Response</th><th scope="col">Units/h</th><th scope="col">FPY</th></tr></thead><tbody><tr><td>1%</td><td>20 s</td><td>16.64</td><td>99.21%</td></tr><tr><td>1%</td><td>60 s</td><td>16.60</td><td>99.08%</td></tr><tr><td>1%</td><td>180 s</td><td>16.62</td><td>99.01%</td></tr><tr><td>3%</td><td>20 s</td><td>16.06</td><td>96.93%</td></tr><tr><td>3%</td><td>60 s</td><td>16.11</td><td>97.21%</td></tr><tr><td>3%</td><td>180 s</td><td>16.06</td><td>96.75%</td></tr><tr><td>5%</td><td>20 s</td><td>15.55</td><td>94.84%</td></tr><tr><td>5%</td><td>60 s</td><td>15.59</td><td>95.38%</td></tr><tr><td>5%</td><td>180 s</td><td>15.53</td><td>95.07%</td></tr></tbody></table></details>
+<small>Simulated data, not plant data. Means of 20 runs each; vertical lines show the 95% confidence interval. The axis starts at 15 units per hour.</small></aside></div>
                 <div class="next"><span>Next project</span><a href="../../en/projects/production-planning.html">Planning an assembly area</a></div>
                 </main>
 <footer id="contact"><div class="wrap">
