@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
 <title>Jan Weber | Qualität und Prozesse in der Produktion</title>
-<meta name="description" content="Jan Weber, Maschinenbautechniker mit Erfahrung in der Porsche-Sportwagenproduktion. Qualität, Prozessanalyse und digitale Produktion in vier Projekten.">
+<meta name="description" content="Jan Weber, Maschinenbautechniker mit Erfahrung in der Porsche-Sportwagenproduktion. Qualität, Prozessanalyse und digitale Produktion in Projekten zum Ausprobieren.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:title" content="Jan Weber | Qualität und Prozesse in der Produktion"><meta property="og:description" content="Prozessoptimierung, Qualitätsmanagement und digitale Produktion. Verfügbar ab Mitte April 2027."><meta property="og:url" content="https://janweber1993.github.io/automotive/"><meta property="og:image" content="https://janweber1993.github.io/assets/automotive/vorschau.jpg"><meta name="twitter:card" content="summary_large_image">
 <script>
@@ -14,7 +14,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
 </script>
 <link rel="icon" type="image/svg+xml" href="../assets/jw.svg">
 <link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=14">
+<link rel="stylesheet" href="../assets/style.css?v=15">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jan Weber", "url": "https://janweber1993.github.io/", "image": "https://janweber1993.github.io/assets/jan-weber-2026.webp", "sameAs": ["https://www.linkedin.com/in/janweber1993/"], "worksFor": {"@type": "Organization", "name": "Porsche AG"}, "address": {"@type": "PostalAddress", "addressRegion": "Baden-Württemberg", "addressCountry": "DE"}, "knowsLanguage": ["de", "en"]}</script>
 </head>
 <body id="top">
@@ -77,7 +77,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
 </div></section>
 
 <section class="projects" id="projekte"><div class="wrap">
-  <h2>Vier Projekte zum Ausprobieren</h2>
+  <h2>Projekte zum Ausprobieren</h2>
 
   <div class="cards">
   <article class="card" id="projekt-1">
@@ -188,6 +188,31 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
       <p><a href="../assets/pruefdaten.zip" download>Daten mit Python- und SQL-Auswertung herunterladen (ZIP)</a></p></div></div></div></details>
     <p class="shut"><button type="button">Projekt schließen</button></p>
   </div></div>
+  <article class="card" id="projekt-7">
+    <img src="../assets/projekt-7.webp" width="1024" height="508" loading="lazy" alt="Handnotiz „Kratzer Deckel links“, daneben die geordnete Meldung mit zwei rot markierten Lücken">
+    <div class="lead"><p class="kind">KI-gestütztes Lernprojekt</p><h3>Assistent für Abweichungs&shy;meldungen</h3>
+      <p>Wie wird aus „Kratzer Tür links“ eine einheitliche Meldung? Der Assistent ordnet die Stichworte und zeigt, was noch fehlt.</p>
+      <p class="key">Im Test fand ein Sprachmodell mehr, ordnete aber öfter falsch zu als feste Regeln.</p>
+      <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-7" data-open="Assistent ausprobieren">Assistent ausprobieren</button></div>
+  </article>
+  <div class="panel" id="panel-7" role="region" aria-labelledby="projekt-7" hidden><div class="body">
+    <div class="bench assist">
+      <div class="ask"><h4><label for="a-note">Stichworte eingeben</label></h4><textarea id="a-note" rows="2" maxlength="200" spellcheck="false"></textarea>
+        <div class="seg" id="a-ex" role="group" aria-label="Beispiel wählen"></div><ul id="a-hints" aria-live="polite"></ul></div>
+      <div class="ask"><h4>Vorschlag prüfen und ergänzen</h4><div id="a-fields"></div><p id="a-msg"></p>
+        <div class="acts"><button type="button" class="btn" id="a-ok">Meldung freigeben</button><button type="button" class="btn line" id="a-copy" hidden>Meldung kopieren</button><small id="a-need">Zur Freigabe braucht es Fehler und Bauteil.</small></div><p id="a-log" role="status" hidden></p></div>
+      <small>Hier arbeiten feste Regeln mit einer kleinen Wortliste, kein Sprachmodell. Ihr Text bleibt im Browser und wird nicht gespeichert. Bitte trotzdem keine echten Betriebsdaten eingeben.</small>
+    </div>
+    <details class="soft"><summary>Ganzes Projekt lesen</summary><div class="body"><div class="cols">
+      <div><h4>Worum es geht</h4><p>In meiner Masterarbeit ging es um drei gedachte Einsatzfälle für KI in der Qualitätsdokumentation. Dieses Lernprojekt macht daraus etwas zum Anfassen. Die technische Umsetzung ist mit KI-Unterstützung entstanden.</p>
+      <h4>So funktioniert es</h4><p><b>Ordnen:</b> Der Assistent sucht in der Notiz nach Fehler, Bauteil, Stelle, Maß, Sollwert und Status. Ähnliche Wörter führt er auf einen Begriff zurück, aus „verkratzt“ wird „Kratzer“.</p><p><b>Lücken zeigen:</b> Was nicht in der Notiz steht, bleibt leer und wird rot markiert. Maß und Sollwert vergleicht er rechnerisch.</p><p><b>Freigeben:</b> Erst ein Mensch macht daraus eine Meldung. Original und Änderungen von Hand bleiben sichtbar.</p>
+      <h4>Grenzen</h4><p>Notizen und erwartete Ergebnisse sind erfunden und stammen aus derselben Hand wie die Regeln. 40 Fälle sind wenig, ein größeres Modell kann anders abschneiden. Zeitersparnis oder bessere Berichte in einem echten Werk sind damit nicht belegt.</p></div>
+      <div><h4>Feste Regeln gegen Sprachmodell</h4><p>40 erfundene Notizen liefen durch beide Verfahren. Das offene Sprachmodell Qwen3 mit 4 Milliarden Parametern lief dabei ohne Grafikkarte und ohne API eines KI-Anbieters.</p>
+      <table class="vs"><thead><tr><th scope="col"><span class="skip">Ergebnis</span></th><th scope="col">Regeln</th><th scope="col">Sprachmodell</th></tr></thead><tbody><tr><th scope="row">Richtig erkannt, von 119 Angaben</th><td>84 (71&nbsp;%)</td><td>101 (85&nbsp;%)</td></tr><tr><th scope="row">Falsch zugeordnet</th><td>4</td><td>14</td></tr><tr><th scope="row">Frei erfunden</th><td>0</td><td>0</td></tr></tbody></table>
+      <p><b>Regeln übersehen, was nicht in der Wortliste steht.</b> „Welle eiert“ oder „Griff wackelt“ kennen sie nicht. Die Lücke ist dann aber sichtbar.</p><p><b>Das Sprachmodell versteht auch solche Wörter.</b> Dafür trägt es manches ins falsche Feld ein. Aus „Kein Kratzer, nur Schmutz am Glas“ machte es den Fehler „Kein Kratzer“.</p><p><b>Wörtlich abschreiben schützt vor Erfundenem, nicht vor Verwechslung.</b> Das Modell sollte nur Wörter aus der Notiz verwenden und hielt sich daran. Falsch zugeordnete Angaben findet trotzdem erst ein Mensch.</p>
+      <p><a href="../assets/assistent.zip" download>Code, Testnotizen und Ergebnisse herunterladen (ZIP)</a></p></div></div></div></details>
+    <p class="shut"><button type="button">Projekt schließen</button></p>
+  </div></div>
   </div>
 </div></section>
 
@@ -268,7 +293,8 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
     <small>Ihre Nachricht geht über den Formulardienst Web3Forms an mein Postfach. Mehr dazu unter <a href="../datenschutz.html?automotive#formular">Datenschutz</a>.</small></form>
   <p class="end"><span>© 2026 Jan Weber</span><a href="../impressum.html?automotive">Impressum</a><a href="../datenschutz.html?automotive">Datenschutz &amp; Bilder</a><a href="#top">Nach oben</a></p>
 </div></footer>
-<script src="../assets/app.js?v=14"></script>
-<script src="../assets/licht.js?v=14"></script>
+<script src="../assets/app.js?v=15"></script>
+<script src="../assets/assistent.js?v=15"></script>
+<script src="../assets/licht.js?v=15"></script>
 </body>
 </html>

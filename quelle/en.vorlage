@@ -78,7 +78,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
 </div></section>
 
 <section class="projects" id="projekte"><div class="wrap">
-  <h2>Four projects to try out</h2>
+  <h2>Projects to try out</h2>
 
   <div class="cards">
   <article class="card" id="projekt-1">
@@ -189,6 +189,31 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
       <p><a href="{{w}}assets/pruefdaten.zip" download>Download the data with Python and SQL analysis (ZIP)</a></p></div></div></div></details>
     <p class="shut"><button type="button">Close project</button></p>
   </div></div>
+  <article class="card" id="projekt-7">
+    <img src="{{w}}assets/projekt-7-en.webp" width="1024" height="508" loading="lazy" alt="Handwritten note “Scratch cover left” next to the structured report with two gaps marked in red">
+    <div class="lead"><p class="kind">AI-assisted learning project</p><h3>Deviation report assistant</h3>
+      <p>How does “scratch {{cover||door}} left” become a consistent report? The assistant sorts the keywords and shows what is still missing.</p>
+      <p class="key">In the test, a language model found more but misassigned details more often than fixed rules.</p>
+      <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-7" data-open="Try the assistant">Try the assistant</button></div>
+  </article>
+  <div class="panel" id="panel-7" role="region" aria-labelledby="projekt-7" hidden><div class="body">
+    <div class="bench assist">
+      <div class="ask"><h4><label for="a-note">Enter keywords</label></h4><textarea id="a-note" rows="2" maxlength="200" spellcheck="false"></textarea>
+        <div class="seg" id="a-ex" role="group" aria-label="Choose an example"></div><ul id="a-hints" aria-live="polite"></ul></div>
+      <div class="ask"><h4>Check and complete the suggestion</h4><div id="a-fields"></div><p id="a-msg"></p>
+        <div class="acts"><button type="button" class="btn" id="a-ok">Approve report</button><button type="button" class="btn line" id="a-copy" hidden>Copy report</button><small id="a-need">Approval needs a defect and a part.</small></div><p id="a-log" role="status" hidden></p></div>
+      <small>This page uses fixed rules with a small word list, not a language model. Your text stays in the browser and is not stored. Please do not enter real company data all the same.</small>
+    </div>
+    <details class="soft"><summary>Read the full project</summary><div class="body"><div class="cols">
+      <div><h4>What it is about</h4><p>My master’s thesis looked at three hypothetical uses of AI in quality documentation. This learning project turns the idea into something you can try. The technical implementation was built with AI support.</p>
+      <h4>How it works</h4><p><b>Sort:</b> The assistant searches the note for defect, part, position, size, limit and status. It maps similar words to one term, so “scratched” becomes “Scratch”.</p><p><b>Show gaps:</b> Anything not in the note stays empty and is marked in red. Size and limit are compared by calculation.</p><p><b>Approve:</b> Only a person turns it into a report. The original note and manual changes stay visible.</p>
+      <h4>Limitations</h4><p>The notes and expected results are made up and come from the same source as the rules. 40 cases are few, and a larger model may perform differently. This does not prove time savings or better reports in a real plant.</p></div>
+      <div><h4>Fixed rules versus language model</h4><p>40 made-up German notes went through both methods. The open language model, Qwen3 with 4 billion parameters, ran without a graphics card and without an AI provider’s API.</p>
+      <table class="vs"><thead><tr><th scope="col"><span class="skip">Result</span></th><th scope="col">Rules</th><th scope="col">Language model</th></tr></thead><tbody><tr><th scope="row">Correct, out of 119 details</th><td>84 (71%)</td><td>101 (85%)</td></tr><tr><th scope="row">Wrongly assigned</th><td>4</td><td>14</td></tr><tr><th scope="row">Made up</th><td>0</td><td>0</td></tr></tbody></table>
+      <p><b>Rules miss anything outside the word list.</b> They do not know phrases such as “shaft wobbles” or “handle is shaky”. But the gap stays visible.</p><p><b>The language model understands such words too.</b> In return, it puts some details in the wrong field. From “No scratch, only dirt on the glass” it recorded the defect “No scratch”.</p><p><b>Copying word for word prevents invention, not mix-ups.</b> The model was told to use only words from the note, and it did. It still takes a person to spot misassigned details.</p>
+      <p><a href="{{w}}assets/assistent.zip" download>Download code, test notes and results (ZIP, in German)</a></p></div></div></div></details>
+    <p class="shut"><button type="button">Close project</button></p>
+  </div></div>
   </div>
 </div></section>
 
@@ -270,6 +295,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
   <p class="end"><span>© 2026 Jan Weber</span><a href="{{w}}en/legal-notice.html{{||?automotive}}">Legal notice</a><a href="{{w}}en/privacy.html{{||?automotive}}">Privacy &amp; images</a><a href="#top">Back to top</a></p>
 </div></footer>
 <script src="{{w}}assets/app.js?v={{v}}"></script>
+<script src="{{w}}assets/assistent.js?v={{v}}"></script>
 <script src="{{w}}assets/licht.js?v={{v}}"></script>
 </body>
 </html>
