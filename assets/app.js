@@ -187,6 +187,8 @@ if($('#duration')){
 if ($('.time')) {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cards = all('.tl'), years = all('.yr'), btn = $('#tlAll');
+  // Am Handy starten alle Stationen zugeklappt
+  if (window.matchMedia('(max-width: 800px)').matches) cards.forEach(c => { c.open = false; });
   const span = c => [Number(c.dataset.from), Number(c.dataset.to)];
   const wanted = new Map(cards.map(c => [c, c.open]));
   function label() { btn.textContent = cards.every(c => wanted.get(c)) ? btn.dataset.close : btn.dataset.open; }
