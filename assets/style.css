@@ -371,3 +371,33 @@ details.tl summary:after,details.tl[open] summary:after{content:none}
 .me p:not(.eyebrow){font-size:1.05rem;line-height:1.7;max-width:40rem}
 @media(max-width:970px){.me{gap:2rem}}
 @media(max-width:800px){.me{grid-template-columns:1fr}.me figure{max-width:27rem;margin-inline:auto}}
+
+/* Kontakt: Infos links, Formular rechts */
+.withForm{align-items:start}
+.reach{list-style:none;margin:2rem 0 0;padding:0}
+.reach li{display:flex;gap:1rem;padding:.95rem 0;border-top:1px solid #334660}
+.reach li>.icon{margin-top:.25rem;font-size:1.1rem;color:#8cb5ff}
+.reach li>div{min-width:0;flex:1}
+.reach li>div>span{display:block;font-size:.85rem;color:#b8cce4}
+.reach a{font-weight:700;overflow-wrap:anywhere}
+.reach .email{justify-content:space-between}
+.reach .email a{font-size:1.15rem;letter-spacing:-.03em}
+.reach p{font-size:.98rem!important;line-height:1.55}
+.message{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;align-items:start;background:#13294b;border:1px solid #334e78;border-radius:16px;padding:clamp(1.35rem,2.6vw,2.3rem)}
+.message h3,.message .full{grid-column:1/-1}
+.message label{font-size:.92rem;font-weight:700}
+.message input:not(.trap),.message select,.message textarea{display:block;width:100%;margin-top:.4rem;padding:.72rem .9rem;min-height:48px;font:inherit;font-size:1rem;font-weight:400;color:#fff;background:#0b1c36;border:1px solid #6580a8;border-radius:8px}
+.message textarea{resize:vertical;min-height:8.5rem;line-height:1.5}
+.message select{appearance:none;padding-right:2.6rem;background:#0b1c36 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M1 1L8 8L15 1' stroke='%238cb5ff' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 1rem center no-repeat}
+.message option{color:#fff;background:#0b1c36}
+.message :is(input,select,textarea):focus-visible{outline:3px solid #8cb5ff;outline-offset:1px}
+.message [aria-invalid=true]{border-color:#ffb4a0}
+.message .error{display:block;margin-top:.35rem;font-weight:400;font-size:.88rem;color:#ffb4a0}
+.message .btn[disabled]{opacity:.65;cursor:default}
+.message .trap{position:absolute;left:-9999px}
+.message .hint{margin:0;font-size:.85rem!important;line-height:1.55;color:#b8cce4}
+.message .hint a{text-decoration:underline}
+.message .sent{margin:0;font-size:.98rem!important;color:#8fe3d1}
+.message .sent.failed{color:#ffb4a0}
+@media(max-width:560px){.message{grid-template-columns:minmax(0,1fr)}}
+.reach #copied{top:-1.7rem;left:auto;right:0}
