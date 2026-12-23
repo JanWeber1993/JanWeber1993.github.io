@@ -104,7 +104,7 @@ let q = 0, t = 1;
 const plot = $('#plot');
 function draw() {
   if (!plot.clientWidth) return;
-  const W = plot.clientWidth, H = 300, L = 30, slim = W < 460, R = W - (slim ? 44 : 118), X = i => L + 26 + i * (R - L - 52) / 2, Y = v => 252 - (v - 15) * 104;
+  const k = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16, W = plot.clientWidth / k, H = 300, L = 30, slim = W < 460, R = W - (slim ? 44 : 118), X = i => L + 26 + i * (R - L - 52) / 2, Y = v => 252 - (v - 15) * 104;
   plot.setAttribute('viewBox', `0 0 ${W} ${H}`);
   plot.innerHTML = `<text x="0" y="14">${tr('Stück pro Stunde', 'Units per hour')}</text>` + (slim ? `<text x="${W}" y="14" text-anchor="end">${tr('Nacharbeit', 'Rework')}</text>` : '') + `<text x="${(L + R) / 2}" y="298" text-anchor="middle">${tr('Reaktionszeit', 'Response time')}</text>` + [15, 16, 17].map(v => `<path d="M${L} ${Y(v)}H${R}" stroke="var(--rule)"/><text x="0" y="${Y(v) + 5}">${v}</text>`).join('') +
     ['20 s', '60 s', '180 s'].map((s, i) => `<text x="${X(i)}" y="276" text-anchor="middle">${s}</text>`).join('') +
