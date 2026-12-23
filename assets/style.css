@@ -444,3 +444,19 @@ details.tl summary:after,details.tl[open] summary:after{content:none}
 .phases li.p3:after{display:block}
 .phases li.p4:not(.p6):not(.x):after,.phases li:not(.p6):not(.x):after{content:'';display:block;position:absolute;background:var(--blue);width:1.3rem;height:12px;left:calc(50% - .65rem);top:calc(100% + .58rem);clip-path:polygon(0 42%,calc(100% - 9px) 42%,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,calc(100% - 9px) 58%,0 58%);transform:rotate(90deg)}
 }
+
+/* Simulation: Ergebnisdiagramm */
+.plot{display:block;width:100%;max-width:460px;height:auto;margin:1.2rem auto .4rem;font-size:12.5px;fill:var(--muted)}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot .ln{fill:none;stroke:var(--blue);stroke-width:2;opacity:.55}
+.plot .lb{fill:var(--ink);font-weight:700}
+.plot .ci{stroke:var(--blue);stroke-width:2}
+.plot .dot{fill:var(--blue);stroke:var(--soft);stroke-width:2}
+[data-theme=dark] .plot .dot{stroke:var(--sheet)}
+.plot .hit{fill:transparent;cursor:pointer}
+.plot .pt:hover .dot{r:7px}
+.plot .pt.on .dot{r:8px;fill:var(--ink)}
+.model .big{font-size:1.35rem;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.bench table{width:100%;border-collapse:collapse;font-size:.92rem;margin-bottom:1.1rem;font-variant-numeric:tabular-nums}
+.bench th,.bench td{text-align:right;padding:.35rem .2rem;border-bottom:1px solid var(--line)}
+.bench th:first-child,.bench td:first-child{text-align:left}
