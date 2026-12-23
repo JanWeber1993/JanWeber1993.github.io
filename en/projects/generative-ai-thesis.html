@@ -24,14 +24,14 @@
 <link rel="alternate" hreflang="de" href="https://janweber1993.github.io/projekte/generative-ki-masterarbeit.html"><link rel="alternate" hreflang="en" href="https://janweber1993.github.io/en/projects/generative-ai-thesis.html">
 <link rel="icon" type="image/svg+xml" href="../../assets/jw.svg">
 <link rel="preload" href="../../assets/inter-700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css">
-<script defer src="../../assets/app.js"></script>
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<script defer src="../../assets/app.js?v=4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="../../en/index.html#top" aria-label="Jan Weber · Home"><img src="../../assets/jw.svg" width="52" height="34" alt="">Jan Weber</a>
-<nav id="menu" aria-label="Main navigation"><a href="../index.html#about">Profile</a><a href="../index.html#experience">Background</a><a href="../index.html#practice">Practice</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a></nav>
+<nav id="menu" aria-label="Main navigation"><a href="../index.html#about">Profile</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Background</a><a href="../index.html#practice">Practice</a><a href="../index.html#skills">Skills</a></nav>
 <div class="tools"><div class="langs"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5q-8 9.5 0 19 8-9.5 0-19Z"/></svg> <a href="../../projekte/generative-ki-masterarbeit.html" lang="de" hreflang="de" aria-label="Deutsch" >DE</a><span></span><a href="../../en/projects/generative-ai-thesis.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a></div>
 <button type="button" class="themeSwitch" aria-label="Switch to light mode" hidden><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.8v2.1M12 20.1v2.1M1.8 12H4M20 12h2.2M4.75 4.75l1.5 1.5m11.5 11.5 1.5 1.5m0-14.5-1.5 1.5m-11.5 11.5-1.5 1.5"/></svg> <svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg></button>
 <a href="../../en/index.html#contact" class="btn small"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg> Contact</a>
@@ -43,11 +43,11 @@
 <p>“Scratch on left door” is quick to write. But where exactly? Has the repair been completed? A polished sentence can hide the fact that the source never answered those questions.</p>
 <h3>My contribution</h3>
 <p>I conducted 15 semi-structured expert interviews and analysed them using qualitative content analysis. I examined three tasks that could benefit from assistance, covering drafting, checking completeness and consistency, and applying technical terminology.</p>
-<h3>What the research suggests</h3>
-<p>A simple rule can detect an empty mandatory field. Generative AI may help turn varied notes into structured drafts. Reviewers need to see the source and draft together to check changes and approve the record.</p>
+<h3>What I found</h3>
+<ol class="findings"><li><strong>Not every check needs generative AI.</strong><p>A simple rule is often more reliable at finding an empty mandatory field. Language models are more useful for structuring free-text notes.</p></li><li><strong>There is no single best starting point.</strong><p>Several experts would begin with drafting support because it is easy to follow. Others prefer checking for missing details because the results are easy to verify.</p></li><li><strong>People keep the final say.</strong><p>The original, the AI suggestion and any changes must stay distinguishable. Review effort counts too, as it can use up part of the time saved.</p></li></ol>
 <h3>How I would design a pilot</h3>
 <p>I would compare similar cases with and without assistance. I would check for missing required details and unsupported statements, and measure time to approval, including corrections and follow-up questions.</p>
-<details><summary>Analysis and limitations</summary><p>From the interviews I derived success factors and a design and implementation framework. The scenarios were hypothetical. The study did not measure time savings in a factory.</p></details></article>
+<details><summary>Analysis and limitations</summary><p>I examined three hypothetical scenarios, not a finished system. The interviews reflect experience and expert opinion and are not representative. I did not measure time savings or better records.</p></details></article>
                 <aside class="bench"><p class="eyebrow">Interactive example</p>
 <h2>What belongs in the draft?</h2>
 <label for="case">Choose an inspection note</label>
@@ -55,12 +55,16 @@
 <blockquote id="source"></blockquote>
 <div id="draft" aria-live="polite"></div>
 <small>Three fictional cases with prepared text. This example illustrates the review principle without connecting to an AI service.</small></aside></div>
+                <section class="frame"><p class="eyebrow">Outcome of the thesis</p><h2>Six phases towards controlled AI assistance</h2><p class="lede">Drawing on the literature and the interviews, I developed a framework that an industrial company can use to introduce this kind of assistance step by step.</p>
+<ol class="phases"><li class="p1"><b>1</b><div><strong>Process suitability</strong><p>Define the use case and the right method</p></div></li><li class="p2"><b>2</b><div><strong>Standardisation</strong><p>Settle the schema, required details and terminology</p></div></li><li class="p3"><b>3</b><div><strong>Governance</strong><p>Set rules for data, roles and approvals</p></div></li><li class="p4"><b>4</b><div><strong>Pilot</strong><p>Trial with test cases, quality criteria and stop rules</p></div></li><li class="p5"><b>5</b><div><strong>Training (throughout)</strong><p>Train users before the pilot and involve them through to scaling</p></div></li><li class="p6"><b>6</b><div><strong>Scaling</strong><p>Expand after the pilot review, monitor and revalidate</p></div></li></ol>
+<div class="rails"><strong>Applies in every phase</strong><ul><li>Information protection</li><li>Traceability</li><li>Human expert responsibility</li></ul></div>
+<p class="src">Simplified from Figure 2 of my thesis. The framework is derived from literature and interviews and has not yet been tested in practice.</p></section>
                 <div class="next"><span>Next project</span><a href="../../en/projects/production-simulation.html">Simulating an assembly cell</a></div>
                 </main>
 <footer id="contact"><div class="wrap">
 <div class="talk">
 <div><p class="eyebrow">Contact</p><h2>Let’s get in touch.</h2>
-<p>I’m looking for a role in process or quality engineering, ideally with a focus on digital manufacturing.</p><p class="exchange">Working on digital inspection reports or assembly planning? I’d also be glad to exchange ideas.</p><p class="location"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Stuttgart region · Open to relocating within Germany or to German-speaking Switzerland</p></div>
+<p>I’m looking for a role in process or quality engineering, ideally with a focus on digital manufacturing.</p><p class="exchange">Working on digital inspection reports or assembly planning? I’d also be glad to exchange ideas.</p><p class="location"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Stuttgart region · Open to roles in the Stuttgart and Munich regions and in German-speaking Switzerland</p></div>
 <div class="addresses"><div class="email"><a href="mailto:janweber1993@yahoo.de">janweber1993@yahoo.de</a><button type="button" class="copy" aria-label="Copy email address" title="Copy address"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4c0-1-.8-2-2-2H5a3 3 0 0 0-3 3v9c0 1 .8 2 2 2h1"/></svg></button><span id="copied" role="status"></span></div>
 <div class="social"><a href="https://www.linkedin.com/in/janweber1993/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path stroke-width="2.4" d="M7 10.5V17M11 10.5V17M11 13a3 3 0 0 1 6 0v4M7 7h.01"/></svg> LinkedIn</a><a href="../../assets/CV-Jan-Weber-EN.pdf" download><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h6"/></svg> CV (PDF)</a></div></div>
 </div><div class="bottom"><span>© 2026 Jan Weber</span><a href="../legal-notice.html">Legal notice</a><a href="../../en/privacy.html">Privacy &amp; images</a><a href="#top">Back to top</a></div></div></footer>
