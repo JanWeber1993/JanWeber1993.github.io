@@ -28,7 +28,7 @@ function slide(el, open, isOpen, show) {
   body.getAnimations().forEach(a => a.cancel());
   show(true);
   const full = body.scrollHeight;
-  const run = body.animate([{height: now + 'px', opacity: now / full}, {height: (open ? full : 0) + 'px', opacity: open ? 1 : 0}], {duration: 320, easing: 'ease-in-out', fill: 'forwards'});
+  const run = body.animate([{height: now + 'px', opacity: now / full}, {height: (open ? full : 0) + 'px', opacity: open ? 1 : 0}], {duration: 420, easing: 'cubic-bezier(.4,0,.1,1)', fill: 'forwards'});
   run.onfinish = () => { show(open); run.cancel(); };
 }
 function fold(d, open) {
@@ -37,30 +37,121 @@ function fold(d, open) {
   slide(d, open, d.open, v => { d.open = v; });
 }
 
-// Projekte: eine Karte öffnet ihren Bereich, der vorige schließt
+// Projekte: Am PC wird die Karte an Ort und Stelle zum Projekt, am Handy klappt der Bereich darunter auf
+const stage = $('#projekte'), wide = matchMedia('(min-width:1001px)');
 const cards = $$('.card').map(c => ({card: c, btn: c.querySelector('.try'), panel: $('#' + c.querySelector('.try').getAttribute('aria-controls'))}));
-function project(p, open) {
-  p.card.classList.toggle('on', open);
-  p.btn.setAttribute('aria-expanded', String(open));
-  p.btn.textContent = open ? tr('Schließen', 'Close') : p.btn.dataset.open;
-}
+const picks = document.createElement('div');
+picks.className = 'picks';
+picks.innerHTML = cards.map(p => `<button type="button" aria-controls="${p.panel.id}">${p.card.querySelector('h3').textContent.replace(/\u00ad/g, '')}</button>`).join('') + `<button type="button" class="off">${tr('Schließen', 'Close')}</button>`;
+stage.querySelector('.cards').before(picks);
+const tabs3 = $$('button:not(.off)', picks);
+// Frage und Kernergebnis der Karte stehen auch über dem geöffneten Projekt
 cards.forEach(p => {
-  const toggle = () => {
-    const open = !want.get(p.panel), before = p.card.getBoundingClientRect().top;
-    if (open) cards.filter(o => o !== p && want.get(o.panel)).forEach(o => { want.set(o.panel, false); o.panel.querySelector('.body').getAnimations().forEach(a => a.cancel()); o.panel.hidden = true; project(o, false); });
-    scrollBy({top: p.card.getBoundingClientRect().top - before, behavior: 'instant'});
-    project(p, open);
-    slide(p.panel, open, !p.panel.hidden, v => { p.panel.hidden = !v; });
-    if (open) scrollTo({top: scrollY + p.panel.getBoundingClientRect().top - Math.max($('header').offsetHeight + 8, Math.min(260, innerHeight * .3, innerHeight - p.panel.querySelector('.body').scrollHeight - 44)), behavior: still ? 'instant' : 'smooth'});
-  };
-  p.btn.addEventListener('click', toggle);
-  p.panel.querySelector('.shut button').addEventListener('click', () => { toggle(); p.card.scrollIntoView({behavior: still ? 'instant' : 'smooth'}); p.btn.focus({preventScroll: true}); });
+  const line = document.createElement('p'), key = document.createElement('b');
+  line.className = 'gist';
+  key.textContent = p.card.querySelector('.key').textContent;
+  line.append(p.card.querySelector('.lead p:not(.kind,.key)').textContent.trim().match(/^.*?[.?](?=\s|$)/s)[0] + ' ', key);
+  p.panel.querySelector('.body').prepend(line);
 });
+let now = null;
+const soft = 'cubic-bezier(.3,.7,.1,1)';
+function state(p) {
+  cards.forEach((c, i) => {
+    const on = c === p;
+    want.set(c.panel, on);
+    c.card.classList.toggle('on', on);
+    c.btn.setAttribute('aria-expanded', String(on));
+    c.btn.textContent = on ? tr('Schließen', 'Close') : c.btn.dataset.open;
+    tabs3[i].setAttribute('aria-pressed', String(on));
+  });
+  stage.classList.toggle('open', !!p);
+  now = p;
+}
+// Abbild der bisherigen Ansicht, das über der neuen ausblendet
+function ghost(el) {
+  const g = el.cloneNode(true), r = el.getBoundingClientRect();
+  g.removeAttribute('id'); g.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  g.inert = true; g.classList.add('ghost');
+  return {g, r, put() {
+    const s = stage.getBoundingClientRect();
+    Object.assign(g.style, {left: r.left - s.left + 'px', top: r.top - s.top + 'px', width: r.width + 'px', height: r.height + 'px'});
+    stage.append(g);
+    return g;
+  }};
+}
+const vanish = (g, frames, o) => { const a = g.animate(frames, {fill: 'forwards', ...o}); a.onfinish = a.oncancel = () => g.remove(); };
+const inset = (box, r) => `inset(${r.top - box.top}px ${box.right - r.right}px ${box.bottom - r.bottom}px ${r.left - box.left}px round 6px)`;
+function swap(p) {
+  const from = now, quiet = still, parts = [], h0 = stage.offsetHeight;
+  $$('.ghost', stage).forEach(g => g.remove());
+  stage.getAnimations({subtree: true}).forEach(a => a.cancel());
+  const old = from ? ghost(from.panel) : ghost((p || cards[0]).card);
+  if (!quiet) {
+    if (!from) parts.push(ghost(stage.querySelector('h2')), ...cards.filter(c => c !== p).map(c => ghost(c.card)));
+    else if (!p) parts.push(ghost(picks));
+  }
+  cards.forEach(c => { c.panel.hidden = c !== p; });
+  state(p);
+  scrollBy({top: stage.getBoundingClientRect().top - $('header').offsetHeight, behavior: 'instant'});
+  if (quiet) return;
+  parts.forEach(x => { const g = x.put(); g.classList.add('back'); vanish(g, [{opacity: 1}, {opacity: 0}], {duration: 180, easing: 'ease-out'}); });
+  const h1 = stage.offsetHeight;
+  if (Math.abs(h1 - h0) > 2) stage.animate([{height: h0 + 'px'}, {height: h1 + 'px'}], {duration: 480, easing: soft});
+  if (p && !from) {
+    // Karte wächst zum Projekt
+    const box = p.panel.getBoundingClientRect();
+    p.panel.animate([{clipPath: inset(box, old.r)}, {clipPath: 'inset(0px 0px 0px 0px round 6px)'}], {duration: 480, easing: soft});
+    p.panel.querySelector('.body').animate([{opacity: 0}, {opacity: 1}], {duration: 300, delay: 180, easing: 'ease-out', fill: 'backwards'});
+    vanish(old.put(), [{opacity: 1}, {opacity: 0}], {duration: 180, easing: 'ease-out'});
+    picks.animate([{opacity: 0}, {opacity: 1}], {duration: 300, delay: 120, easing: 'ease-out', fill: 'backwards'});
+  } else if (p) {
+    // Wechsel zwischen zwei Projekten
+    const d = cards.indexOf(p) > cards.indexOf(from) ? 1 : -1;
+    vanish(old.put(), [{opacity: 1}, {opacity: 0}], {duration: 130, easing: 'ease-out'});
+    p.panel.querySelector('.body').animate([{opacity: 0, transform: `translateX(${d * 36}px)`}, {opacity: 1, transform: 'none'}], {duration: 380, delay: 110, easing: soft, fill: 'backwards'});
+  } else {
+    // Projekt zieht sich in seine Karte zurück
+    const to = from.card.getBoundingClientRect(), g = old.put(), full = g.getBoundingClientRect();
+    g.style.height = Math.max(full.height, to.bottom - full.top) + 'px';
+    const box = g.getBoundingClientRect();
+    g.querySelector('.body').animate([{opacity: 1}, {opacity: 0}], {duration: 130, easing: 'ease-out', fill: 'forwards'});
+    g.animate([{clipPath: inset(box, full)}, {clipPath: inset(box, to)}], {duration: 400, easing: soft, fill: 'forwards'});
+    vanish(g, [{opacity: 1}, {opacity: 0}], {duration: 200, delay: 150, easing: 'ease-in-out'});
+    [stage.querySelector('h2'), ...cards.filter(c => c !== from).map(c => c.card)].forEach(e => e.animate([{opacity: 0}, {opacity: 1}], {duration: 320, delay: 160, easing: 'ease-out', fill: 'backwards'}));
+  }
+}
+function unfold(p, open) {
+  const before = p.card.getBoundingClientRect().top, prev = now;
+  if (open && prev) { prev.panel.querySelector('.body').getAnimations().forEach(a => a.cancel()); prev.panel.hidden = true; }
+  const shown = !p.panel.hidden;
+  state(open ? p : null);
+  scrollBy({top: p.card.getBoundingClientRect().top - before, behavior: 'instant'});
+  slide(p.panel, open, shown, v => { p.panel.hidden = !v; });
+  if (open) scrollTo({top: scrollY + p.panel.getBoundingClientRect().top - Math.min(260, innerHeight * .3), behavior: still ? 'instant' : 'smooth'});
+}
+const pick = p => {
+  if (!wide.matches) return unfold(p, now !== p);
+  const next = now === p ? null : p, last = now;
+  swap(next);
+  (next ? tabs3[cards.indexOf(next)] : last.btn).focus({preventScroll: true});
+};
+cards.forEach((p, i) => {
+  p.btn.addEventListener('click', () => pick(p));
+  tabs3[i].addEventListener('click', () => { if (now !== p) pick(p); });
+  p.panel.querySelector('.shut button').addEventListener('click', () => { pick(p); p.card.scrollIntoView({behavior: still ? 'instant' : 'smooth'}); p.btn.focus({preventScroll: true}); });
+});
+picks.querySelector('.off').addEventListener('click', () => pick(now));
+stage.addEventListener('keydown', e => { if (e.key === 'Escape' && now && wide.matches) pick(now); });
 
 // Links auf ein Projekt klappen es gleich auf
-const jump = hash => { const p = cards.find(c => '#' + c.card.id === hash); if (p && !want.get(p.panel)) p.btn.click(); return !!p; };
-$$('a[href^="#projekt-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (want.get(cards.find(c => '#' + c.card.id === a.hash).panel)) $(a.hash).scrollIntoView({behavior: still ? 'instant' : 'smooth'}); else jump(a.hash); }));
-if (location.hash.startsWith('#projekt-')) addEventListener('load', () => jump(location.hash));
+const jump = hash => { const p = cards.find(c => '#' + c.card.id === hash); if (p && now !== p) pick(p); return !!p; };
+$$('a[href^="#projekt-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (now && '#' + now.card.id === a.hash) (wide.matches ? stage : now.card).scrollIntoView({behavior: still ? 'instant' : 'smooth'}); else jump(a.hash); }));
+if (location.hash.startsWith('#projekt-')) {
+  // Der Browser soll nicht selbst zur Karte scrollen, während sich das Projekt öffnet
+  const hash = location.hash, plain = location.pathname + location.search;
+  history.replaceState(null, '', plain);
+  addEventListener('load', () => document.fonts.ready.then(() => requestAnimationFrame(() => { jump(hash); history.replaceState(null, '', plain + hash); })));
+}
 
 // Werdegang
 const time = $('#time-line');
