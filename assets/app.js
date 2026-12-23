@@ -90,7 +90,7 @@ function swap(p) {
   stage.getAnimations({subtree: true}).forEach(a => a.cancel());
   const old = from ? ghost(from.panel) : ghost((p || cards[0]).card);
   if (!quiet) {
-    if (!from) parts.push(ghost(stage.querySelector('h2')), ...cards.filter(c => c !== p).map(c => ghost(c.card)));
+    if (!from) parts.push(...$$('h2', stage).map(ghost), ...cards.filter(c => c !== p).map(c => ghost(c.card)));
     else if (!p) parts.push(ghost(picks));
   }
   cards.forEach(c => { c.panel.hidden = c !== p; });
@@ -120,7 +120,7 @@ function swap(p) {
     g.querySelector('.body').animate([{opacity: 1}, {opacity: 0}], {duration: 130, easing: 'ease-out', fill: 'forwards'});
     g.animate([{clipPath: inset(box, full)}, {clipPath: inset(box, to)}], {duration: 400, easing: soft, fill: 'forwards'});
     vanish(g, [{opacity: 1}, {opacity: 0}], {duration: 200, delay: 150, easing: 'ease-in-out'});
-    [stage.querySelector('h2'), ...cards.filter(c => c !== from).map(c => c.card)].forEach(e => e.animate([{opacity: 0}, {opacity: 1}], {duration: 320, delay: 160, easing: 'ease-out', fill: 'backwards'}));
+    [...$$('h2', stage), ...cards.filter(c => c !== from).map(c => c.card)].forEach(e => e.animate([{opacity: 0}, {opacity: 1}], {duration: 320, delay: 160, easing: 'ease-out', fill: 'backwards'}));
   }
 }
 function unfold(p, open) {

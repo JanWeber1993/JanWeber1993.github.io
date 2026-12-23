@@ -258,7 +258,7 @@ form .btn{justify-self:start;margin-top:0.875rem}
   .me .txt{padding-block:var(--py);gap:.75rem 1rem}.me h2{font-size:min(4.1vw,3.375rem,7.4svh)}.me dl{padding-block:1.375rem 1.25rem}.me dt{font-size:1.75rem}
 
   .fit,.projects{padding-block:var(--py)}.trio,.cards{margin-top:clamp(1rem,3svh,2.5rem)}.wide{margin-top:clamp(1rem,2.6svh,2.25rem);font-size:1.0625rem}
-  .card>img{aspect-ratio:auto;height:clamp(7rem,91.6svh - 30.7rem,26rem)}.lead{padding:1.125rem 1.5rem 1.25rem;gap:.5rem}.lead .key{font-size:1.0625rem}.lead p{line-height:1.45}
+  .card>img{aspect-ratio:auto}.lead{padding:1.125rem 1.5rem 1.25rem;gap:.5rem}.lead .key{font-size:1.0625rem}.lead p{line-height:1.45}
   .bench{padding:clamp(1.125rem,3svh,3rem) clamp(1.5rem,3.4vw,3rem);row-gap:1rem}.note{grid-template-columns:5fr 7fr}.pics{width:min(100%,(100svh - 31.5rem)*2)}.out div{padding:.6875rem 0}.soft>summary{padding-block:.875rem}.shut button{min-height:3rem}
 
   .career{padding-block:var(--py)}.career .head{grid-template-columns:1fr auto auto;gap:.5rem 2rem;align-items:center;margin-bottom:1rem}.head .btn{grid-area:2/3;min-height:2.5rem}
@@ -296,7 +296,7 @@ form .btn{justify-self:start;margin-top:0.875rem}
   .skills{background:var(--bg);align-content:center}#kontakt{align-content:space-evenly}#kontakt .glow{margin-top:0}
   .skills ul{gap:clamp(.625rem,4.4svh - 1.35rem,2.25rem)}
 }
-@media(min-width:1001px) and (max-width:1199px) and (min-aspect-ratio:5/4){.row .t{padding-block:clamp(.125rem,5svh - 2.2rem,.375rem)}.card>img{height:clamp(7rem,91.6svh - 34rem,26rem)}}
+@media(min-width:1001px) and (max-width:1199px) and (min-aspect-ratio:5/4){.row .t{padding-block:clamp(.125rem,5svh - 2.2rem,.375rem)}}
 @media(min-width:1001px) and (min-aspect-ratio:5/4) and (min-height:850px){.skills li{font-size:1.1875rem}}
 @media(min-width:1200px) and (min-aspect-ratio:3/2){
   .hero{--free:max(0px,100svh - 11.25rem - var(--p) - var(--f)*.74 - var(--w)*.405);min-height:calc(100svh - 4.25rem);padding-block:calc(var(--free)*.4) calc(var(--p) + var(--free)*.6)}
@@ -317,17 +317,43 @@ form .btn{justify-self:start;margin-top:0.875rem}
 /* Drittes Projekt: Zeichnung und Balken richten sich nach der Bildschirmhöhe */
 @media(min-width:1001px) and (min-aspect-ratio:5/4){#cad{height:clamp(17.5rem,100svh - 27rem,36rem);max-height:none}.cad .ask img{aspect-ratio:auto;height:clamp(8.5rem,100svh - 36.5rem,24rem)}.bars div{height:clamp(1.25rem,3.2svh,2.25rem)}}
 
-/* Viertes Projekt und vier Karten nebeneinander */
+/* Viertes Projekt */
 .sum{margin-top:.75rem;font-size:.9375rem;color:var(--mut)}
 @media(min-width:701px){#pareto li{grid-template-columns:6.5em 1fr 6em}}
-@media(min-width:1001px){.cards{grid-template-columns:repeat(4,1fr);gap:1rem}.lead{padding-inline:1.125rem}.card h3{font-size:clamp(1.25rem,1.6vw,1.5rem)}.picks button{padding-inline:.625rem}}
-@media(min-width:1001px) and (min-aspect-ratio:5/4){.card>img{height:clamp(5.5rem,91.6svh - 33.4rem,24rem)}}
-@media(min-width:1001px) and (max-width:1199px) and (min-aspect-ratio:5/4){.card>img{height:clamp(5.5rem,91.6svh - 37rem,24rem)}}
 
-/* Bei fünf oder sechs Projektkarten drei nebeneinander, sonst vier */
-@media(min-width:1001px){.cards:has(>.card:nth-of-type(5)):not(:has(>.card:nth-of-type(7))){grid-template-columns:repeat(3,1fr)}.picks button{hyphens:manual}}
+/* Projektübersicht: oben drei Karten mit Bild, darunter die Lernprojekte (.mini) als kompakte Zeile für zwei bis vier Karten */
+.group{font-size:1.375rem;line-height:1.2;margin-top:1rem}.group span{font-size:1rem;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--mut);margin-left:.5rem}@media(max-width:700px){.group span{display:block;margin:.25rem 0 0}}
+.mini{position:relative;padding-left:7rem}.mini>img{position:absolute;inset:0 auto 0 0;width:7rem;height:100%;aspect-ratio:auto}
+.mini .lead{padding:.875rem 1rem;gap:.25rem}.mini .kind,.mini .key{display:none}.mini h3{font-size:1.125rem;line-height:1.25}.mini .lead p{font-size:.9375rem;line-height:1.35}
+.mini .btn.try{min-height:0;margin-top:auto;padding:.25rem 0 0;border:0;box-shadow:none;background:none;color:var(--blue);align-self:start;text-align:left;font-size:.9375rem}
+.mini .try::after{content:"";position:absolute;inset:0;border-radius:6px}.mini .try:focus-visible{outline:0}.mini .try:focus-visible::after{outline:3px solid var(--blue);outline-offset:-3px}
+.mini:hover{box-shadow:0 0 0 2px var(--blue)}.mini:hover .try{text-decoration:underline}
+@media(min-width:1001px){
+  .cards{grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem}.card{grid-column:span 4}.group{order:1;grid-column:1/-1;margin-top:.25rem}.mini{grid-column:span 6}
+  .cards:has(>.mini:nth-of-type(6)) .mini{grid-column:span 4}.cards:has(>.mini:nth-of-type(7)) .mini{grid-column:span 3}
+  .card:not(.mini) h3{font-size:clamp(1.25rem,1.6vw,1.5rem)}.picks button{padding-inline:.625rem;hyphens:manual}
+}
+/* Alles passt auf einen Bildschirm: Die oberen Bilder nehmen genau die Höhe, die Texte und Lernprojekte übrig lassen */
+@media(min-width:1001px) and (min-aspect-ratio:5/4){
+  .projects:not(.open){display:grid;grid-template-columns:minmax(0,1fr)}.projects:not(.open) .wrap{display:flex;flex-direction:column;width:100%}
+  .projects:not(.open) .cards{flex:1;grid-template-rows:minmax(4.5rem,1fr) auto auto auto}
+  .card:not(.mini){display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}.card.ghost:not(.mini){grid-template-rows:minmax(0,1fr) auto}.card:not(.mini)>img{height:0;min-height:100%}
+  .projects .cards{margin-top:clamp(.75rem,2svh,2rem)}
+  .cards:has(>.mini:nth-of-type(7)) .mini .lead p{display:none}
+}
+@media(min-width:1001px) and (min-aspect-ratio:5/4) and (max-height:820px),(min-width:1001px) and (max-width:1199px) and (min-aspect-ratio:5/4){
+  .projects:not(.open){padding-block:1rem}.cards{gap:.75rem}.card:not(.mini) .lead{padding:.75rem 1rem .875rem;gap:.375rem}.card:not(.mini) h3{font-size:1.1875rem}
+  .card:not(.mini) .lead p{font-size:.9375rem;line-height:1.35}.card:not(.mini) .try{min-height:2.5rem;padding-block:.375rem}.mini .lead{padding-block:.625rem}
+  .cards:has(>.mini:nth-of-type(6)) .mini .lead p{display:none}
+}
+@media(min-width:1001px) and (max-width:1199px) and (min-aspect-ratio:5/4){.more{display:none}}
+@media(min-width:1001px) and (max-width:1599px){.cards:has(>.mini:nth-of-type(7)) .mini{padding-left:5rem}.cards:has(>.mini:nth-of-type(7)) .mini>img{width:5rem}.cards:has(>.mini:nth-of-type(7)) .mini h3{font-size:1rem}}
+
+/* Projektleiste ab fünf Projekten: Kein Wort läuft aus seinem Knopf */
+@media(min-width:1001px){.picks button{min-width:min-content}}
 @media(min-width:1001px) and (max-width:1199px){.projects:has(.card:nth-of-type(5)) .picks button{padding-inline:.375rem;font-size:.875rem}}
-@media(min-width:1001px) and (max-width:1399px){.projects:has(.card:nth-of-type(6)) .picks{gap:4px}.projects:has(.card:nth-of-type(6)) .picks button{padding-inline:.375rem;font-size:.875rem}}
+@media(min-width:1001px) and (max-width:1599px){.projects:has(.card:nth-of-type(6)) .picks{gap:4px}.projects:has(.card:nth-of-type(6)) .picks button{padding-inline:.5rem;font-size:.875rem}}
+@media(min-width:1001px) and (max-width:1199px){.projects:has(.card:nth-of-type(6)) .picks button{padding-inline:.375rem;font-size:.8125rem}}
 
 /* Assistent für Abweichungsmeldungen */
 .assist textarea,.assist input{width:100%;min-height:2.75rem;padding:.5rem .75rem;border:1px solid #6b7583;border-radius:4px;background:var(--card)}
