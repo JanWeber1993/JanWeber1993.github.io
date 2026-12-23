@@ -290,7 +290,7 @@ form .btn{justify-self:start;margin-top:0.875rem}
   .me{margin-top:0}.me .wrap{min-height:var(--full);grid-template-rows:1fr auto}
   .fit,.projects,.career,.practice,.skills,#kontakt{min-height:var(--full)}
   .fit,.practice,#kontakt{display:grid;grid-template-columns:minmax(0,1fr);align-content:center}
-  .skills{grid-template-rows:auto 1fr}#kontakt{align-content:space-evenly}#kontakt .glow{margin-top:0}
+  .skills{background:var(--bg);align-content:center}#kontakt{align-content:space-evenly}#kontakt .glow{margin-top:0}
   .skills ul{gap:clamp(.625rem,4.4svh - 1.35rem,2.25rem)}
 }
 @media(min-width:1001px) and (max-width:1199px) and (min-aspect-ratio:5/4){.row .t{padding-block:clamp(.125rem,5svh - 2.2rem,.375rem)}.card>img{height:clamp(7rem,91.6svh - 34rem,26rem)}}
