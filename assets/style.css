@@ -408,3 +408,39 @@ details.tl summary:after,details.tl[open] summary:after{content:none}
 @media(min-width:1400px){:lang(en) .heroText h1{font-size:min(5.03vw,4.7rem)}}
 .facts p{hyphens:auto;overflow-wrap:anywhere}
 .facts strong{hyphens:none}
+
+/* Verfügbarkeit im Kopfbereich */
+.heroText>.avail{display:flex;gap:.6rem;align-items:flex-start;font-size:1rem;line-height:1.5;margin-top:-.6rem}
+.avail .icon{color:var(--blue);margin-top:.14em}
+.avail strong{display:block;color:var(--ink)}
+
+/* Masterarbeit: Kernergebnisse und Phasenmodell */
+.findings{list-style:none;margin:0;padding:0;counter-reset:f}
+.findings li{counter-increment:f;position:relative;padding-left:2.6rem;margin-top:1.1rem}
+.findings li:before{content:counter(f);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font-size:.85rem;font-weight:700}
+.findings p{margin-top:.2rem}
+.frame{padding:3rem 0;border-top:1px solid var(--line)}
+.phases{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem}
+.phases li{position:relative;display:flex;gap:.9rem;padding:1.2rem;background:var(--tile);border:1px solid var(--line);border-radius:12px}
+.phases b{flex:none;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;background:var(--action,var(--blue));color:#fff;font-size:.95rem}
+.phases strong{font-size:1.08rem;line-height:1.35;letter-spacing:-.02em}
+.phases p{font-size:.95rem;line-height:1.5;margin-top:.2rem}
+.phases li:not(.p5):not(.p6):after{content:'';position:absolute;background:var(--blue);--a:polygon(0 42%,calc(100% - 9px) 42%,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,calc(100% - 9px) 58%,0 58%);clip-path:var(--a);width:1.7rem;height:12px;left:calc(100% + .35rem);top:calc(50% - 6px)}
+.phases .p4{grid-area:2/1}.phases .p6{grid-area:2/3}
+.phases .p5{grid-area:3/1/auto/4;margin-top:-1.2rem;background:color-mix(in srgb,var(--edu) 11%,var(--tile));border-color:var(--edu)}
+.phases .p5 b{background:var(--edu);color:var(--tile)}
+.phases li.p4:not(.p5):not(.p6):after{width:calc(100% + 4.1rem)}
+/* Verbindung von Phase 3 zurück zu Phase 4 */
+.phases .p3:before{content:'';position:absolute;left:50%;top:calc(100% + 1px);height:1.2rem;border-left:2px solid var(--blue)}
+.phases .p4:before{content:'';position:absolute;left:calc(50% - 6px);bottom:calc(100% + 3px);height:1.2rem;width:calc(200% + 4.8rem + 8px);background:linear-gradient(var(--blue),var(--blue)) 5px 0/100% 2px no-repeat,linear-gradient(var(--blue),var(--blue)) 5px 0/2px calc(100% - 6px) no-repeat,conic-gradient(from -33deg at 50% 100%,var(--blue) 66deg,transparent 0) 0 100%/12px 9px no-repeat}
+.phases li.p3:after{display:none}
+.rails{margin-top:1.4rem;padding:1.1rem 1.2rem;border:1px dashed var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline}
+.rails ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;color:var(--body)}
+.src{font-size:.88rem;color:var(--muted);margin-top:1rem}
+@media(max-width:800px){
+.phases{grid-template-columns:1fr;gap:1.9rem}
+.phases .p4,.phases .p5,.phases .p6{grid-area:auto;margin-top:0}
+.phases .p3:before,.phases .p4:before{display:none}
+.phases li.p3:after{display:block}
+.phases li.p4:not(.p6):not(.x):after,.phases li:not(.p6):not(.x):after{content:'';display:block;position:absolute;background:var(--blue);width:1.3rem;height:12px;left:calc(50% - .65rem);top:calc(100% + .58rem);clip-path:polygon(0 42%,calc(100% - 9px) 42%,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,calc(100% - 9px) 58%,0 58%);transform:rotate(90deg)}
+}
