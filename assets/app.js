@@ -1,285 +1,201 @@
 'use strict';
-const en = document.documentElement.lang === 'en';
-const tr = (de, english) => en ? english : de;
-const $ = s => document.querySelector(s);
-const all = s => Array.from(document.querySelectorAll(s));
-const number = v => v.toFixed(1).replace('.', en ? '.' : ',');
-const menu = $('#menu'), toggle = $('.navToggle');
-function openMenu(open) {
-  toggle.setAttribute('aria-expanded', String(open));
-  menu.classList.toggle('open', open);
+{
+const $ = s => document.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const en = document.documentElement.lang === 'en', tr = (de, eng) => en ? eng : de;
+const num = (v, n) => en ? v.toFixed(n) : v.toFixed(n).replace('.', ','), pc = en ? '%' : ' %';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const press = (list, on) => list.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+
+// Menü
+const menu = $('#menu'), burger = $('#burger');
+const setMenu = open => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); };
+burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', () => setMenu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+const links = $$('nav a').map(a => [a, $(a.hash)]);
+const spy = () => {
+  const hit = links.filter(([, s]) => s.getBoundingClientRect().top < innerHeight * .4).pop();
+  links.forEach(([a]) => a.classList.toggle('on', a === hit?.[0]));
+};
+addEventListener('scroll', spy, {passive: true}); spy();
+
+// Weiches Aufklappen, läuft bei schnellem Klicken von der aktuellen Höhe weiter
+const want = new Map();
+function slide(el, open, isOpen, show) {
+  want.set(el, open);
+  if (still) { show(open); return; }
+  const body = el.querySelector('.body'), now = isOpen ? body.getBoundingClientRect().height : 0;
+  body.getAnimations().forEach(a => a.cancel());
+  show(true);
+  const full = body.scrollHeight;
+  const run = body.animate([{height: now + 'px', opacity: now / full}, {height: (open ? full : 0) + 'px', opacity: open ? 1 : 0}], {duration: 320, easing: 'ease-in-out', fill: 'forwards'});
+  run.onfinish = () => { show(open); run.cancel(); };
 }
-toggle.addEventListener('click', () => openMenu(!menu.classList.contains('open')));
-document.addEventListener('click', e => { if (!toggle.contains(e.target)) openMenu(false); });
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape' && menu.classList.contains('open')) {openMenu(false); toggle.focus();}
-});
-document.addEventListener('focusin', e => {if(!e.target.closest('header')) openMenu(false);});
-const sections = all('nav a').map(a=>[a, $(a.hash)]).filter(pair=>pair[1]);
-function activeSection(){
-  const hit = sections.filter(([a,s])=>s.getBoundingClientRect().top<=135).pop();
-  sections.forEach(([a])=>a.classList.toggle('active',a===hit?.[0]));
-}
-if ($('#about')) {
-  activeSection(); window.addEventListener('scroll',activeSection,{passive:true});
-} else if ($('.detail')) { $('nav a[href$="#projects"]').classList.add('active'); }
-all('.langs a').forEach(a=>a.addEventListener('click',()=>{
-  if(document.getElementById(location.hash.slice(1))) a.hash=location.hash;
-}));
-$('.copy').addEventListener('click', async () => {
-  const addr = $('.email a');
-  try {
-    await navigator.clipboard.writeText(addr.textContent);
-    $('#copied').textContent=tr('E-Mail-Adresse kopiert','Email address copied');
-  } catch {
-    const selection=window.getSelection();
-    selection.removeAllRanges();
-    const range=document.createRange();range.selectNodeContents(addr);selection.addRange(range);
-    $('#copied').textContent=tr('Adresse markiert. Bitte kopieren.','Address selected. Please copy.');
-  }
-  setTimeout(()=>$('#copied').textContent='',3500);
-});
-if ($('#practice')) {
-  function choose(name) {
-    $('#gap').hidden=name!=='gap'; $('#visual').hidden=name!=='visual';
-    all('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===name)));
-  }
-  all('[data-case]').forEach(a=>a.addEventListener('click',event=>{
-    choose(a.dataset.case);
-    if(a.tagName==='A') {
-      event.preventDefault();
-      history.replaceState(null,'','#practice');
-      const dest=window.matchMedia('(max-width: 800px)').matches ? $('#examples') : $('#practice');
-      dest.scrollIntoView({block:'start'});
-      $('.switch [aria-pressed=true]').focus({preventScroll:true});
-    }
-  }));
-  function measure(){
-    const n=Math.round(10*Number($('#reading').value)), v=n/10, ok=n>=30&&n<=40;
-    const value=number(v)+' mm';
-    $('#readout').textContent=value;$('.pointer b').textContent=value;
-    $('#reading').setAttribute('aria-valuetext',value);
-    $('.gauge').style.setProperty('--pos',(n-25)*5+'%');
-    $('#verdict').textContent=ok?tr('i. O. · Innerhalb der Toleranz','Pass · Within tolerance'):tr('n. i. O. · Außerhalb der Toleranz','Fail · Outside tolerance');
-    $('#gap .outcome').classList.toggle('warn',!ok);
-    $('#reason').textContent=tr('Zulässig sind 3,0 bis 4,0 mm einschließlich der Grenzwerte.','The accepted range is 3.0 to 4.0 mm, including both limits.')+(ok?'':tr(' Abweichung dokumentieren.',' Record the deviation.'));
-    if(en) all('.ticks span').forEach(el=>el.textContent=el.textContent.replace(',','.'));
-  }
-  $('#reading').addEventListener('input',measure);measure();
-  all('[data-answer]').forEach(b=>b.addEventListener('click',()=>{
-    all('[data-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-    $('.feedback').textContent=b.dataset.answer==='1'
-      ? tr('Art und Ort sind nachvollziehbar. Die Ursache bleibt offen.','This records the type and location. The cause remains open.')
-      : tr('Der Kratzer ist sichtbar. Ein Werkzeug als Ursache wäre eine unbestätigte Annahme.','The scratch is visible. Attributing it to a tool would be an unverified assumption.');
-  }));
-}
-if($('#case')){
-  const notes=tr([
-    ['„Tür links, Kratzer unter dem Griff. Länge nicht gemessen.“','Kratzer an der linken Tür unterhalb des Griffs.','Länge und Bearbeitungsstatus fehlen.','Eine Ursache oder eine abgeschlossene Reparatur lässt sich aus der Notiz nicht ableiten.'],
-    ['„Fuge vorne 4,3 mm. Soll 3,0 bis 4,0 mm.“','Die Messung liegt 0,3 mm über der angegebenen Obergrenze.','Welches Bauteil und welcher Messpunkt sind gemeint?','Der Grenzwertvergleich folgt einer festen Regel. Die Zuordnung zum Messpunkt muss geprüft werden.'],
-    ['„Stecker am Sensor nicht ganz drin? Noch mal prüfen.“','Sitz der Steckverbindung am Sensor unklar. Nachprüfung erforderlich.','Sensorposition und Ergebnis der Nachprüfung fehlen.','Der Verdacht bleibt als solcher erkennbar. Ein Fehler ist noch nicht bestätigt.']
-  ],[
-    ['“Left door, scratch below handle. Length not measured.”','Scratch on the left door below the handle.','Length and rework status are missing.','The note gives no basis for naming a cause or claiming a repair was completed.'],
-    ['“Front gap 4.3 mm. Spec 3.0 to 4.0 mm.”','The reading exceeds the stated upper limit by 0.3 mm.','Which part and measurement point were used?','A fixed rule can compare limits. The measurement point still needs verification.'],
-    ['“Sensor plug not fully seated? Check again.”','Sensor connector seating uncertain. Recheck required.','Sensor location and recheck outcome are missing.','The original uncertainty is preserved. No defect has been confirmed.']
-  ]);
-  function draft(){
-    const [source,...items]=notes[$('#case').selectedIndex];
-    $('#source').textContent=source;$('#draft').replaceChildren();
-    items.forEach((v,i)=>{
-      const h=document.createElement('strong'),p=document.createElement('p');
-      h.textContent=tr(['Entwurf','Offene Angaben','Fachliche Prüfung'],['Draft','Missing information','Expert review'])[i];
-      p.textContent=v;$('#draft').append(h,p);
-    });
-  }
-  $('#case').addEventListener('change',draft);draft();
-}
-if($('#rate')){
-  // Mittelwerte aus dem Projektbericht (Tabellen 3 und 4), Zeilen: Nacharbeit 1/3/5 %, Spalten: 20/60/180 s
-  const rates=[1,3,5], times=[20,60,180], gap=en?'':' ';
-  const output=[[16.64, 16.6, 16.62], [16.06, 16.11, 16.06], [15.55, 15.59, 15.53]], yields=[[99.21, 99.08, 99.01], [96.93, 97.21, 96.75], [94.84, 95.38, 95.07]];
-  const two=v=>v.toFixed(2).replace('.',en?'.':',');
-  function simulate(){
-    const q=Number($('#rate').value), t=Number($('#time').value), diff=Math.round(100*(output[q][t]-output[1][1]))/100;
-    $('#rVal').textContent=rates[q]+gap+'%';$('#tVal').textContent=times[t]+' s';
-    $('#rate').setAttribute('aria-valuetext',rates[q]+' %');$('#time').setAttribute('aria-valuetext',times[t]+' s');
-    $('#alt').textContent=two(output[q][t])+tr(' Stück pro Stunde',' units per hour');
-    $('#values').textContent=(q===1&&t===1?tr('Vergleichsszenario','Reference scenario'):tr('Differenz ','Difference ')+(diff>0?'+':diff<0?'−':'')+two(Math.abs(diff)))+' · FPY '+two(yields[q][t])+gap+'%';
-    all('.pt').forEach(p=>p.classList.toggle('on',Number(p.dataset.q)===q&&Number(p.dataset.t)===t));
-  }
-  ['#rate','#time'].forEach(s=>$(s).addEventListener('input',simulate));
-  all('.pt').forEach(p=>p.addEventListener('click',()=>{$('#rate').value=p.dataset.q;$('#time').value=p.dataset.t;simulate();}));
-  simulate();
-}
-if($('#duration')){
-  function plan(){
-    const n=Number($('#duration').value), both=Math.max(n,4);
-    $('#days').textContent=n+(n===1?tr(' Tag',' day'):tr(' Tage',' days'));
-    const times=[[0,2,true],[2,n,n>=4],[2,4,n<=4],[2+both,1,true]];
-    all('.gantt li').forEach((el,i)=>{
-      const [start,len,critical]=times[i]; el.style.setProperty('--start',(100*start/9)+'%');
-      el.style.setProperty('--width',(100*len/9)+'%');el.dataset.days=len;
-      el.classList.toggle('critical',critical);
-      el.setAttribute('aria-label',el.textContent+' '+len+' d'+(critical?tr(', kritisch',', critical'):''));
-    });
-    $('#total').textContent=(both+3)+tr(' Arbeitstage insgesamt',' working days in total');
-    $('#path').textContent=n===4?tr('Beide parallelen Vorgänge sind kritisch.','Both parallel tasks are critical.'):n>4?tr('Die Zeichnung bestimmt den Beginn der Layoutprüfung.','The drawing determines when the review can start.'):tr('Die Materialplanung braucht vier Tage. Eine schnellere Zeichnung verkürzt die Projektdauer hier nicht.','Materials planning takes four days. A faster drawing cannot shorten this schedule.');
-  }
-  $('#duration').addEventListener('input',plan);plan();
+function fold(d, open) {
+  if ((want.get(d) ?? d.open) === open) return;
+  d.classList.toggle('up', open);
+  slide(d, open, d.open, v => { d.open = v; });
 }
 
-
-// The small script in <head> sets the palette before the first paint.
-(() => {
-  const page = document.documentElement;
-  const toggle = $('.themeSwitch');
-  const storageKey = 'jw.theme';
-  const isFile = location.protocol === 'file:';
-  const routes = all('a[href]').filter(a => {
-    const href = a.getAttribute('href');
-    return !href.startsWith('#') && a.pathname.endsWith('.html')
-      && a.origin === location.origin && a.protocol === location.protocol;
-  });
-  const current = new URL(location.href);
-  let forward = isFile || current.searchParams.has('theme');
-  try { localStorage.getItem(storageKey); } catch { forward = true; }
-
-  function apply(mode) {
-    const dark = mode === 'dark';
-    page.dataset.theme = mode;
-    const label = dark ? tr('Hellen Modus aktivieren','Switch to light mode')
-                       : tr('Dunklen Modus aktivieren','Switch to dark mode');
-    toggle.title = label;
-    toggle.setAttribute('aria-label',label);
-    $('meta[name="theme-color"]').content = dark ? '#080f1c' : '#f1f6fc';
-    if (forward) {
-      // Local files may not share the same storage. Preserve the choice in links.
-      routes.forEach(a => {
-        const url = new URL(a.href);
-        url.searchParams.set('theme',mode);
-        a.href = url.href;
-      });
-    }
-  }
-  toggle.addEventListener('click', () => {
-    const mode = page.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem(storageKey,mode); } catch { forward = true; }
-    if(forward) {
-      try {
-        const url = new URL(location.href);
-        url.searchParams.set('theme',mode);
-        history.replaceState(null,'',url.href);
-      } catch {}
-    }
-    apply(mode);
-  });
-  window.addEventListener('storage',e=>{
-    if(e.key===storageKey && !forward) apply(e.newValue==='light'?'light':'dark');
-  });
-  window.addEventListener('pageshow',e=>{
-    if(e.persisted && !forward) {
-      try { apply(localStorage.getItem(storageKey)==='light'?'light':'dark'); } catch {}
-    }
-  });
-  apply(page.dataset.theme);
-  toggle.hidden=false;
-})();
-
-// Werdegang: Stationen klappen weich auf, die Zeitachse zeigt den Zeitraum
-if ($('.time')) {
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cards = all('.tl'), years = all('.yr'), btn = $('#tlAll');
-  const span = c => [Number(c.dataset.from), Number(c.dataset.to)];
-  const wanted = new Map(cards.map(c => [c, c.open]));
-  function label() { btn.textContent = cards.every(c => wanted.get(c)) ? btn.dataset.close : btn.dataset.open; }
-  function mark(card) {
-    const [from, to] = card ? span(card) : [0, 0];
-    years.forEach(y => { const n = Number(y.dataset.y); y.classList.toggle('on', n < to && n + 1 > from); y.classList.toggle('e', !!card && card.classList.contains('e')); });
-    cards.forEach(c => { const [a, b] = span(c); c.classList.toggle('parallel', !!card && c !== card && a < to - .01 && b > from + .01); });
-  }
-  function setOpen(card, open) {
-    if (wanted.get(card) === open) return;
-    wanted.set(card, open); label();
-    const body = card.querySelector('.more2');
-    if (still) { card.open = open; return; }
-    // Ab der aktuellen Hoehe weiterlaufen, auch wenn mitten in der Bewegung geklickt wird
-    const now = card.open ? body.getBoundingClientRect().height : 0;
-    body.getAnimations().forEach(run => run.cancel());
-    card.open = true;
-    const full = body.scrollHeight;
-    card.classList.toggle('closing', !open);
-    const run = body.animate(
-      [{height: now + 'px', opacity: now / full}, {height: (open ? full : 0) + 'px', opacity: open ? 1 : 0}],
-      {duration: 280, easing: 'ease-in-out', fill: 'forwards'});
-    run.onfinish = () => { card.open = open; card.classList.remove('closing'); run.cancel(); };
-  }
-  cards.forEach(c => {
-    c.querySelector('summary').addEventListener('click', e => { e.preventDefault(); setOpen(c, !wanted.get(c)); });
-    c.addEventListener('mouseenter', () => mark(c));
-    c.addEventListener('mouseleave', () => mark(null));
-    c.addEventListener('focusin', () => mark(c));
-    c.addEventListener('focusout', () => mark(null));
-  });
-  btn.addEventListener('click', () => { const open = !cards.every(c => wanted.get(c)); cards.forEach(c => setOpen(c, open)); });
-  btn.hidden = false; label();
+// Projekte: eine Karte öffnet ihren Bereich, der vorige schließt
+const cards = $$('.card').map(c => ({card: c, btn: c.querySelector('.try'), panel: $('#' + c.querySelector('.try').getAttribute('aria-controls'))}));
+function project(p, open) {
+  p.card.classList.toggle('on', open);
+  p.btn.setAttribute('aria-expanded', String(open));
+  p.btn.textContent = open ? tr('Schließen', 'Close') : p.btn.dataset.open;
 }
-
-// Kontaktformular: sendet über Web3Forms an Jans Postfach. Vorher wird die Absenderadresse geprüft
-// (Schreibweise, Wegwerf-Anbieter), nur im Browser und ohne externe Abfrage.
-if ($('#messageForm')) {
-  const form = $('#messageForm'), mail = $('#senderMail'), error = $('#mailError'), sent = $('#sent');
-  const submit = form.querySelector('[type=submit]'), opened = Date.now();
-  const address = $('.email a').textContent;
-  const problems = {
-    format: tr('Bitte geben Sie eine gültige E-Mail-Adresse ein.', 'Please enter a valid email address.'),
-    disposable: tr('Bitte nutzen Sie Ihre reguläre E-Mail-Adresse, keine Wegwerf-Adresse.', 'Please use your regular email address, not a disposable one.')
+cards.forEach(p => {
+  const toggle = () => {
+    const open = !want.get(p.panel), before = p.card.getBoundingClientRect().top;
+    if (open) cards.filter(o => o !== p && want.get(o.panel)).forEach(o => { want.set(o.panel, false); o.panel.querySelector('.body').getAnimations().forEach(a => a.cancel()); o.panel.hidden = true; project(o, false); });
+    scrollBy({top: p.card.getBoundingClientRect().top - before, behavior: 'instant'});
+    project(p, open);
+    slide(p.panel, open, !p.panel.hidden, v => { p.panel.hidden = !v; });
+    if (open) scrollTo({top: scrollY + p.panel.getBoundingClientRect().top - Math.min(260, innerHeight * .3), behavior: still ? 'instant' : 'smooth'});
   };
-  const disposable = 'mailinator.com guerrillamail.com guerrillamail.de guerrillamail.net sharklasers.com grr.la 10minutemail.com 10minutemail.net 10minemail.com temp-mail.org temp-mail.io tempmail.com tempmail.net tempmail.de tempmailo.com yopmail.com yopmail.fr yopmail.net trashmail.com trashmail.de trashmail.net trash-mail.com wegwerfmail.de wegwerfmail.net wegwerfemail.de einrot.com spambog.com spambog.de muellmail.com byom.de mytemp.email maildrop.cc getnada.com nada.email dispostable.com throwawaymail.com mohmal.com emailondeck.com fakeinbox.com mintemail.com mailnesia.com tempr.email discard.email minuteinbox.com spam4.me mailcatch.com burnermail.io'.split(' ');
-  const pattern = /^[^\s@"(),:;<>[\]\\]{1,64}@((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63})$/i;
-  function check(value) {
-    const match = pattern.exec(value.trim());
-    if (!match) return 'format';
-    const domain = match[1].toLowerCase();
-    if (disposable.some(d => domain === d || domain.endsWith('.' + d))) return 'disposable';
-    return '';
-  }
-  function showProblem(problem) {
-    error.textContent = problem ? problems[problem] : '';
-    error.hidden = !problem;
-    mail.setAttribute('aria-invalid', String(!!problem));
-  }
-  function report(ok, sender) {
-    sent.textContent = ok
-      ? tr('Vielen Dank, Ihre Nachricht ist angekommen. Ich melde mich bei Ihnen unter ', 'Thank you, your message has arrived. I will get back to you at ') + sender + '.'
-      : tr('Die Nachricht konnte gerade nicht gesendet werden. Bitte schreiben Sie mir direkt an ', 'Your message could not be sent right now. Please email me directly at ') + address + '.';
-    sent.classList.toggle('failed', !ok);
-    sent.hidden = false;
-  }
-  mail.addEventListener('blur', () => { if (mail.value.trim()) showProblem(check(mail.value)); });
-  mail.addEventListener('input', () => showProblem(''));
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    sent.hidden = true;
-    const data = Object.fromEntries(new FormData(form));
-    // Bot-Falle: still verwerfen
-    if (data.botcheck || Date.now() - opened < 3000) { report(true, data.email); form.reset(); return; }
-    const label = submit.textContent;
-    submit.disabled = true;
-    submit.textContent = tr('Wird gesendet …', 'Sending …');
-    try {
-      const problem = check(data.email);
-      if (problem) { showProblem(problem); mail.focus(); return; }
-      const reply = await fetch(form.action, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        body: JSON.stringify({...data, replyto: data.email, from_name: 'Portfolio Jan Weber',
-          subject: tr('Portfolio-Kontakt', 'Portfolio contact (EN)') + ': ' + data.topic + ' – ' + data.name})
-      });
-      const result = await reply.json().catch(() => ({}));
-      if (!reply.ok || result.success === false) throw new Error('form ' + reply.status);
-      report(true, data.email);
-      form.reset();
-    } catch { report(false); }
-    finally { submit.disabled = false; submit.textContent = label; }
+  p.btn.addEventListener('click', toggle);
+  p.panel.querySelector('.shut button').addEventListener('click', () => { toggle(); p.card.scrollIntoView({behavior: still ? 'instant' : 'smooth'}); p.btn.focus({preventScroll: true}); });
+});
+
+// Links auf ein Projekt klappen es gleich auf
+const jump = hash => { const p = cards.find(c => '#' + c.card.id === hash); if (p && !want.get(p.panel)) p.btn.click(); return !!p; };
+$$('a[href^="#projekt-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (want.get(cards.find(c => '#' + c.card.id === a.hash).panel)) $(a.hash).scrollIntoView({behavior: still ? 'instant' : 'smooth'}); else jump(a.hash); }));
+if (location.hash.startsWith('#projekt-')) addEventListener('load', () => jump(location.hash));
+
+// Werdegang
+const time = $('#time-line');
+const rows = $$('.row'), all = $('#all');
+const mark = r => { time.style.setProperty('--a', (r?.dataset.l || 0) + '%'); time.style.setProperty('--l', (r?.dataset.w || 0) + '%'); };
+rows.forEach(r => { r.addEventListener('mouseenter', () => mark(r)); r.addEventListener('mouseleave', () => mark(null)); });
+const allOpen = () => rows.every(r => want.get(r) ?? r.open);
+const label = () => { all.textContent = allOpen() ? tr('Alle zuklappen', 'Collapse all') : tr('Alle aufklappen', 'Expand all'); };
+all.addEventListener('click', () => { const o = !allOpen(); rows.forEach(r => fold(r, o)); label(); });
+$$('details').forEach(d => d.querySelector('summary').addEventListener('click', e => { e.preventDefault(); fold(d, !(want.get(d) ?? d.open)); label(); }));
+
+// Auswahlknöpfe
+function choice(box, names, start, cb) {
+  const el = $(box);
+  el.innerHTML = names.map(n => `<button type="button">${n}</button>`).join('');
+  const b = $$('button', el), set = i => { press(b, b[i]); cb(i); };
+  b.forEach((x, i) => x.addEventListener('click', () => set(i)));
+  press(b, b[start]);
+  return set;
+}
+
+// Projekt 1: Prüfnotiz
+const notes = en ? [
+  ['“Left door, scratch below the handle. Length not measured.”', 'Scratch on the left door below the handle.', 'Length and repair status are missing.', 'The note does not support any conclusion about the cause or a completed repair.'],
+  ['“Front gap 4.3 mm. Target 3.0 to 4.0 mm.”', 'The reading is 0.3 mm above the stated upper limit.', 'Which part and which measuring point are meant?', 'Comparing a value with a limit follows a fixed rule. The assignment to the measuring point needs checking.'],
+  ['“Connector at the sensor not fully in? Check again.”', 'Connector seating at the sensor unclear. Recheck required.', 'Sensor position and result of the recheck are missing.', 'The suspicion stays recognisable as such. No defect has been confirmed yet.']
+] : [
+  ['„Tür links, Kratzer unter dem Griff. Länge nicht gemessen.“', 'Kratzer an der linken Tür unterhalb des Griffs.', 'Länge und Bearbeitungsstatus fehlen.', 'Eine Ursache oder eine abgeschlossene Reparatur lässt sich aus der Notiz nicht ableiten.'],
+  ['„Fuge vorne 4,3 mm. Soll 3,0 bis 4,0 mm.“', 'Die Messung liegt 0,3 mm über der angegebenen Obergrenze.', 'Welches Bauteil und welcher Messpunkt sind gemeint?', 'Der Grenzwertvergleich folgt einer festen Regel. Die Zuordnung zum Messpunkt muss geprüft werden.'],
+  ['„Stecker am Sensor nicht ganz drin? Noch mal prüfen.“', 'Sitz der Steckverbindung am Sensor unklar. Nachprüfung erforderlich.', 'Sensorposition und Ergebnis der Nachprüfung fehlen.', 'Der Verdacht bleibt als solcher erkennbar. Ein Fehler ist noch nicht bestätigt.']
+];
+const pics = $$('#pics img');
+const note = i => { pics.forEach((p, k) => p.classList.toggle('on', k === i)); $('#src').textContent = notes[i][0]; $('#draft').innerHTML = tr(['Entwurf', 'Offene Angaben', 'Fachliche Prüfung'], ['Draft', 'Missing details', 'Expert review']).map((h, k) => `<div${k === 1 ? ' class="miss"' : ''}><b>${h}</b><p>${notes[i][k + 1]}</p></div>`).join(''); };
+choice('#cases', tr(['Oberfläche', 'Spaltmaß', 'Steckverbindung'], ['Surface', 'Panel gap', 'Connector']), 0, note); note(0);
+
+// Projekt 2: Mittelwerte und Konfidenzintervalle aus dem Projektbericht (Tabellen 3 und 4)
+const thru = [[16.64, 16.60, 16.62], [16.06, 16.11, 16.06], [15.55, 15.59, 15.53]];
+const ci = [[.04, .07, .06], [.08, .08, .07], [.09, .10, .12]];
+const fpy = [[99.21, 99.08, 99.01], [96.93, 97.21, 96.75], [94.84, 95.38, 95.07]];
+let q = 0, t = 1;
+const plot = $('#plot');
+function draw() {
+  if (!plot.clientWidth) return;
+  const W = plot.clientWidth, H = 300, L = 30, slim = W < 460, R = W - (slim ? 44 : 118), X = i => L + 26 + i * (R - L - 52) / 2, Y = v => 252 - (v - 15) * 104;
+  plot.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  plot.innerHTML = `<text x="0" y="14">${tr('Stück pro Stunde', 'Units per hour')}</text>` + (slim ? `<text x="${W}" y="14" text-anchor="end">${tr('Nacharbeit', 'Rework')}</text>` : '') + `<text x="${(L + R) / 2}" y="298" text-anchor="middle">${tr('Reaktionszeit', 'Response time')}</text>` + [15, 16, 17].map(v => `<path d="M${L} ${Y(v)}H${R}" stroke="var(--rule)"/><text x="0" y="${Y(v) + 5}">${v}</text>`).join('') +
+    ['20 s', '60 s', '180 s'].map((s, i) => `<text x="${X(i)}" y="276" text-anchor="middle">${s}</text>`).join('') +
+    thru.map((r, a) => { const c = a === q ? 'var(--blue)' : 'var(--mut)';
+      return `<path d="M${r.map((v, b) => X(b) + ' ' + Y(v)).join('L')}" fill="none" stroke="${c}" stroke-width="${a === q ? 4 : 2}"/><text class="lab" x="${R + 8}" y="${Y(r[2]) + 5}">${[1, 3, 5][a]}${pc}${slim ? '' : tr(' Nacharbeit', ' rework')}</text>` +
+        r.map((v, b) => { const on = a === q && b === t; return `<g class="hit" data-a="${a}" data-b="${b}"><path d="M${X(b)} ${Y(v - ci[a][b])}V${Y(v + ci[a][b])}" stroke="${c}" stroke-width="2"/><circle cx="${X(b)}" cy="${Y(v)}" r="22" fill="transparent"/><circle cx="${X(b)}" cy="${Y(v)}" r="${on ? 10 : 5}" fill="${c}" stroke="var(--card)" stroke-width="${on ? 3 : 0}"/></g>`; }).join(''); }).join('');
+  const d = Math.round(100 * (thru[q][t] - 16.11)) / 100;
+  $('#thru').textContent = num(thru[q][t], 2);
+  $('#diff').textContent = (q === 1 && t === 1 ? tr('Vergleichsszenario', 'Reference scenario') : `${d > 0 ? '+' : '−'}${num(Math.abs(d), 2)} ${tr('gegenüber 3 % und 60 s', 'compared with 3% and 60 s')}`) + `, FPY ${num(fpy[q][t], 2)}${pc}`;
+}
+const setQ = choice('#rate', [1, 3, 5].map(v => v + pc), q, i => { q = i; draw(); });
+const setT = choice('#time', ['20 s', '60 s', '180 s'], t, i => { t = i; draw(); });
+plot.addEventListener('click', e => { const g = e.target.closest('.hit'); if (g) { const b = +g.dataset.b; setQ(+g.dataset.a); setT(b); } });
+const plotSize = new ResizeObserver(draw); plotSize.observe(plot);
+
+// Projekt 3: Netzplan
+const days = $('#days');
+$('#gantt').innerHTML = tr(['Ablauf', 'Zeichnung', 'Material', 'Layoutprüfung'], ['Process', 'Drawing', 'Materials', 'Layout review']).map(n => `<li>${n}<div><i></i></div></li>`).join('');
+function plan() {
+  const n = +days.value, both = Math.max(n, 4);
+  [[0, 2, 1], [2, n, n >= 4], [2, 4, n <= 4], [2 + both, 1, 1]].forEach(([s, d, c], i) => {
+    const el = $$('#gantt li')[i], bar = el.querySelector('i');
+    el.classList.toggle('crit', !!c); bar.style.setProperty('--s', s); bar.style.setProperty('--d', d); bar.innerHTML = d === 1 ? '1' : d + tr('<em> Tage</em>', '<em> days</em>');
   });
+  days.setAttribute('aria-valuetext', n + (n === 1 ? tr(' Tag', ' day') : tr(' Tage', ' days')));
+  $('#total').textContent = both + 3;
+  $('#path').textContent = n === 4 ? tr('Beide parallelen Vorgänge sind kritisch.', 'Both parallel tasks are critical.') : n > 4 ? tr('Die Zeichnung bestimmt den Beginn der Layoutprüfung.', 'The drawing determines when the layout review can start.') : tr('Die Materialplanung braucht vier Tage. Eine schnellere Zeichnung verkürzt hier nichts.', 'Materials planning takes four days. A faster drawing does not shorten this schedule.');
+}
+days.addEventListener('input', plan); plan();
+
+// Berufspraxis: Spaltmaß
+const mm = $('#mm');
+function gauge() {
+  const v = Math.round(mm.value * 10) / 10, g = v * 22, l = 400 - g / 2, r = 400 + g / 2, ok = v >= 3 && v <= 4, S = 22;
+  $('#pl').setAttribute('transform', `translate(${l - 400})`); $('#pr').setAttribute('transform', `translate(${r - 400})`);
+  $$('#laser path').forEach(p => p.setAttribute('d', `M0 236H${l - 7}Q${l} 236 ${l + 2} 254L${l + 7} 296M${r - 7} 296L${r - 2} 254Q${r} 236 ${r + 7} 236H800`));
+  $('#dim').innerHTML = `<path d="M${l} 40V120M${r} 40V120M${l - 70} 70H${l}M${r} 70H${r + 70}"/><path d="M${l} 70l-13 -6v12zM${r} 70l13 -6v12z" fill="#8dbbff"/><text x="${r + 80}" y="80" fill="#fff" stroke="none" font-size="30" font-weight="680">${num(v, 1)} mm</text>` +
+    [3, 4].map(m => `<path stroke-dasharray="5 6" d="M${400 - m * S / 2} 330V385M${400 + m * S / 2} 330V385"/>`).join('') + '<text class="tol" x="462" y="368" fill="#cfe2ff" stroke="none" font-size="21">' + tr('Toleranz 3,0 bis 4,0 mm', 'Tolerance 3.0 to 4.0 mm') + '</text>';
+  $('#val').textContent = num(v, 1) + ' mm'; mm.setAttribute('aria-valuetext', num(v, 1) + ' mm');
+  const o = $('#verdict'); o.classList.toggle('bad', !ok);
+  o.innerHTML = ok ? tr('<b>i. O., innerhalb der Toleranz</b>Zulässig sind 3,0 bis 4,0 mm einschließlich der Grenzwerte.', '<b>OK, within tolerance</b>3.0 to 4.0 mm is allowed, limits included.') : tr('<b>n. i. O., außerhalb der Toleranz</b>Abweichung dokumentieren.', '<b>Not OK, outside tolerance</b>Record the deviation.');
+}
+mm.addEventListener('input', gauge); gauge();
+const tabs = $$('#tabs button');
+tabs.forEach((b, i) => b.addEventListener('click', () => { press(tabs, b); $('#gap').hidden = i === 1; $('#surf').hidden = i === 0; }));
+
+// Berufspraxis: Oberfläche im Prüflicht
+const lamp = $('#lamp'), scene = $('#scene'), lit = $('.lit');
+const shine = () => lit.style.setProperty('--x', lamp.value + '%');
+lamp.addEventListener('input', shine); shine();
+scene.addEventListener('pointermove', e => { const b = scene.getBoundingClientRect(); lamp.value = 100 * (e.clientX - b.left) / b.width; shine(); });
+const ans = $$('.ans button');
+ans.forEach((b, i) => b.addEventListener('click', () => { press(ans, b); $('#fb').textContent = i ? tr('Der Kratzer ist sichtbar. Ein Werkzeug als Ursache wäre eine unbestätigte Annahme.', 'The scratch is visible. A tool as the cause would be an unconfirmed assumption.') : tr('Richtig. Art und Ort sind nachvollziehbar, die Ursache bleibt offen.', 'Correct. Type and location are clear, the cause remains open.'); }));
+
+// Kontakt
+$('#copy').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('janweber1993@yahoo.de'); b.textContent = tr('Kopiert', 'Copied'); } catch { b.textContent = tr('Bitte von Hand kopieren', 'Please copy by hand'); }
+  setTimeout(() => { b.textContent = tr('Kopieren', 'Copy'); }, 2500);
+});
+// Kontaktformular: sendet über Web3Forms an Jans Postfach. Vorher prüft der Browser die Absenderadresse, ohne externe Abfrage.
+const form = $('#form'), mail = $('#f-mail'), err = $('#f-err'), sent = $('#sent'), send = $('#form [type=submit]'), opened = Date.now();
+const disposable = 'mailinator.com guerrillamail.com guerrillamail.de guerrillamail.net sharklasers.com grr.la 10minutemail.com 10minutemail.net 10minemail.com temp-mail.org temp-mail.io tempmail.com tempmail.net tempmail.de tempmailo.com yopmail.com yopmail.fr yopmail.net trashmail.com trashmail.de trashmail.net trash-mail.com wegwerfmail.de wegwerfmail.net wegwerfemail.de einrot.com spambog.com spambog.de muellmail.com byom.de mytemp.email maildrop.cc getnada.com nada.email dispostable.com throwawaymail.com mohmal.com emailondeck.com fakeinbox.com mintemail.com mailnesia.com tempr.email discard.email minuteinbox.com spam4.me mailcatch.com burnermail.io'.split(' ');
+const pattern = /^[^\s@"(),:;<>[\]\\]{1,64}@((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63})$/i;
+const problem = value => {
+  const m = pattern.exec(value.trim());
+  if (!m) return tr('Bitte geben Sie eine gültige E-Mail-Adresse ein.', 'Please enter a valid email address.');
+  const host = m[1].toLowerCase();
+  return disposable.some(d => host === d || host.endsWith('.' + d)) ? tr('Bitte nutzen Sie Ihre reguläre E-Mail-Adresse, keine Wegwerf-Adresse.', 'Please use your regular email address, not a disposable one.') : '';
+};
+const warn = text => { err.textContent = text; err.hidden = !text; mail.setAttribute('aria-invalid', String(!!text)); };
+const report = (ok, from) => {
+  sent.textContent = ok ? tr('Vielen Dank, Ihre Nachricht ist angekommen. Ich melde mich bei Ihnen unter ', 'Thank you, your message has arrived. I will get back to you at ') + from + '.'
+    : tr('Die Nachricht konnte gerade nicht gesendet werden. Bitte schreiben Sie mir direkt an janweber1993@yahoo.de.', 'Your message could not be sent right now. Please email me directly at janweber1993@yahoo.de.');
+  sent.classList.toggle('bad', !ok); sent.hidden = false;
+};
+mail.addEventListener('blur', () => { if (mail.value.trim()) warn(problem(mail.value)); });
+mail.addEventListener('input', () => warn(''));
+form.addEventListener('submit', async e => {
+  e.preventDefault(); sent.hidden = true;
+  const data = Object.fromEntries(new FormData(form)), text = send.textContent, bad = problem(data.email);
+  if (data.botcheck || Date.now() - opened < 3000) { report(true, data.email); form.reset(); return; }
+  if (bad) { warn(bad); mail.focus(); return; }
+  send.disabled = true; send.textContent = tr('Wird gesendet …', 'Sending …');
+  try {
+    const reply = await fetch(form.action, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      body: JSON.stringify({...data, replyto: data.email, from_name: 'Portfolio Jan Weber', subject: tr('Portfolio-Kontakt', 'Portfolio contact (EN)') + ': ' + data.topic + ' – ' + data.name})});
+    const result = await reply.json().catch(() => ({}));
+    if (!reply.ok || result.success === false) throw new Error('form ' + reply.status);
+    report(true, data.email); form.reset();
+  } catch { report(false); }
+  finally { send.disabled = false; send.textContent = text; }
+});
 }
