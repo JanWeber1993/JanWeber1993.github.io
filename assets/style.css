@@ -323,3 +323,22 @@ form .btn{justify-self:start;margin-top:0.875rem}
 @media(min-width:1001px){.cards{grid-template-columns:repeat(4,1fr);gap:1rem}.lead{padding-inline:1.125rem}.card h3{font-size:clamp(1.25rem,1.6vw,1.5rem)}.picks button{padding-inline:.625rem}}
 @media(min-width:1001px) and (min-aspect-ratio:5/4){.card>img{height:clamp(5.5rem,91.6svh - 33.4rem,24rem)}}
 @media(min-width:1001px) and (max-width:1199px) and (min-aspect-ratio:5/4){.card>img{height:clamp(5.5rem,91.6svh - 37rem,24rem)}}
+
+/* Fünftes Projekt: Prüfplan und FMEA. Bei fünf oder sechs Karten drei nebeneinander, sonst vier. */
+.plan #qviews{grid-column:1/-1}.qview{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:1rem}.qview[hidden]{display:none}.risk{scroll-margin-top:5.25rem}
+#marks{width:100%;max-height:34rem}#marks .part{fill:var(--soft);stroke:var(--blue);stroke-width:.7}
+.mark{cursor:pointer;outline:none}.mark .dot{fill:var(--steel);stroke:var(--card);stroke-width:.5;transition:r .2s}.mark.main .dot{fill:var(--bluef)}.mark.open .dot{fill:var(--red)}
+.mark text{fill:#fff;font-size:4.2px;font-weight:680;text-anchor:middle;pointer-events:none}.mark:not(.main) text{fill:var(--onsteel)}
+.mark[aria-pressed=true] .dot{r:4.9px;stroke:var(--ink);stroke-width:.9}.mark:focus-visible .dot{stroke:var(--ink);stroke-width:1.2}
+.rate{display:grid;grid-template-columns:auto 1fr 1.5em;align-items:center;gap:0 1rem}.rate output{font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+#risks{display:grid}#risks li+li{border-top:1px solid var(--rule)}
+#risks button{width:100%;min-height:2.75rem;display:grid;grid-template-columns:1fr 4.5rem 5rem;gap:.75rem;align-items:center;padding:.375rem .75rem;border:0;border-radius:4px;background:none;text-align:left;line-height:1.25}
+#risks button:hover{background:var(--soft)}#risks [aria-pressed=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--blue)}
+#risks .bae{color:var(--mut);font-size:.875rem;font-variant-numeric:tabular-nums;white-space:nowrap}#risks b{padding:.125rem .5rem;border-radius:3px;text-align:center;font-size:.875rem;font-weight:620;box-shadow:inset 0 0 0 1.5px var(--rule)}
+#risks .H{background:var(--red);color:var(--card);box-shadow:none}#risks .M{box-shadow:inset 0 0 0 1.5px var(--ink)}#ap.H{color:var(--red)}
+@media(min-width:1001px){.cards:has(>.card:nth-of-type(5)):not(:has(>.card:nth-of-type(7))){grid-template-columns:repeat(3,1fr)}.picks button{hyphens:manual}}
+@media(min-width:1001px) and (max-width:1199px){.projects:has(.card:nth-of-type(5)) .picks button{padding-inline:.375rem;font-size:.875rem}}
+@media(min-width:1001px) and (max-width:1399px){.projects:has(.card:nth-of-type(6)) .picks{gap:4px}.projects:has(.card:nth-of-type(6)) .picks button{padding-inline:.375rem;font-size:.875rem}}
+@media(min-width:1001px) and (min-aspect-ratio:5/4){#marks{height:clamp(17.5rem,100svh - 25rem,36rem);max-height:none}#risks button{min-height:clamp(2.125rem,4.4svh,2.75rem)}.rate input{height:2.25rem}}
+@media(max-width:1000px){#marks{order:-1}}
+@media(max-width:700px){#risks button{grid-template-columns:1fr 5rem;gap:.125rem .75rem}#risks .bae{grid-area:2/1}#risks b{grid-area:1/2/3/3}}
