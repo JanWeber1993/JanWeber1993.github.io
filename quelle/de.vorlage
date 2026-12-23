@@ -84,7 +84,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
   <article class="card" id="projekt-1">
     <img src="{{w}}assets/projekt-1b.webp" width="1024" height="508" loading="lazy" alt="Klemmbrett mit Prüfformular und Stift neben einem gefrästen Aluminiumgehäuse">
     <div class="lead"><p class="kind">Masterarbeit</p><h3>KI in der Qualitäts&shy;dokumentation</h3>
-      <p>Wie kann KI Prüfnotizen strukturieren, ohne fehlende Angaben zu erfinden? Für meine Masterarbeit habe ich 15 Fachleute interviewt.</p>
+      <p>Wie kann KI Prüfnotizen strukturieren, ohne fehlende Angaben zu erfinden? <span class="more">Dazu habe ich 15 Fachleute interviewt.</span></p>
       <p class="key">Die Freigabe bleibt beim Menschen.</p>
       <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-1" data-open="Prüfnotiz ausprobieren">Prüfnotiz ausprobieren</button></div>
   </article>
@@ -115,7 +115,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
   <article class="card" id="projekt-2">
     <img src="{{w}}assets/projekt-2b.webp" width="1024" height="508" loading="lazy" alt="Montagezelle mit Roboterarm, der Aluminiumgehäuse auf eine Vorrichtung setzt">
     <div class="lead"><p class="kind">Studienprojekt</p><h3>Simulation einer Montagezelle</h3>
-      <p>Was bringt mehr Durchsatz, weniger Nacharbeit oder schnelleres Reagieren? Ich habe neun Szenarien mit je 20 Läufen in Excel simuliert.</p>
+      <p>Was bringt mehr Durchsatz, weniger Nacharbeit oder schnelleres Reagieren? <span class="more">Ich habe neun Szenarien in Excel simuliert.</span></p>
       <p class="key">Klar die Nacharbeit: Eine Quote von 5 statt 1&nbsp;% kostet gut 6&nbsp;% Durchsatz.</p>
       <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-2" data-open="Szenarien vergleichen">Szenarien vergleichen</button></div>
   </article>
@@ -138,7 +138,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
   <article class="card" id="projekt-3">
     <img src="{{w}}assets/projekt-3.webp" width="1024" height="508" loading="lazy" alt="Messschieber, Flansch und Bleistift auf einer technischen Zeichnung">
     <div class="lead"><p class="kind">Technikerarbeit</p><h3>Planung eines Montage&shy;bereichs</h3>
-      <p>Im Team haben wir eine Montagelinie für Wasserkocher geplant. Meine Gruppe hat Zeiten ausgewertet, den Netzplan erstellt und ein Bauteil gezeichnet.</p>
+      <p>Im Team haben wir eine Montagelinie für Wasserkocher geplant. <span class="more">Meine Gruppe übernahm Zeiten, Netzplan und Bauteilzeichnung.</span></p>
       <p class="key">Der längste Arbeitsschritt bekommt vier Personen.</p>
       <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-3" data-open="Planung ausprobieren">Planung ausprobieren</button></div>
   </article>
@@ -163,10 +163,11 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
       <div><h4>Was wir erarbeitet haben</h4><p><b>Montage:</b> Ein Wasserkocher braucht gut vier Minuten. Mehr als die Hälfte davon entfällt auf Arbeitsschritt 3, deshalb arbeiten dort vier Personen parallel.</p><p><b>Termine:</b> Von der Bestellung bis zur montierten Anlage vergehen 58 Arbeitstage. Der Container hat 16 Tage Puffer, die Bauteile haben keinen.</p><p><b>Kosten:</b> Die Kalkulation des Teams blieb einschließlich 15&nbsp;% Gewinn unter dem Budget.</p></div></div></div></details>
     <p class="shut"><button type="button">Projekt schließen</button></p>
   </div></div>
-  <article class="card" id="projekt-4">
+  <h2 class="group">Eigene Lernprojekte <span>mit KI-Unterstützung</span></h2>
+  <article class="card mini" id="projekt-4">
     <img src="{{w}}assets/projekt-4.webp" width="1024" height="508" loading="lazy" alt="Messwerte als Punkte zwischen zwei Toleranzgrenzen, einige liegen darüber">
     <div class="lead"><p class="kind">KI-gestütztes Lernprojekt</p><h3>Analyse von Prüfdaten</h3>
-      <p>Woran erkennt man, dass eine Linie aus dem Ruder läuft? Das Beispiel wertet 500 simulierte Prüfungen aus.</p>
+      <p>Woran erkennt man, dass eine Linie aus dem Ruder läuft?</p>
       <p class="key">Eine Verschiebung um 0,35&nbsp;mm reicht für 22 Teile außerhalb der Toleranz.</p>
       <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-4" data-open="Daten auswerten">Daten auswerten</button></div>
   </article>
@@ -189,10 +190,10 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
       <p><a href="{{w}}assets/pruefdaten.zip" download>Daten mit Python- und SQL-Auswertung herunterladen (ZIP)</a></p></div></div></div></details>
     <p class="shut"><button type="button">Projekt schließen</button></p>
   </div></div>
-  <article class="card" id="projekt-5">
+  <article class="card mini" id="projekt-5">
     <img src="{{w}}assets/projekt-5.webp" width="1024" height="508" loading="lazy" alt="Gefrästes Ausgleichsstück mit nummerierten Prüfmerkmalen">
     <div class="lead"><p class="kind">KI-gestütztes Lernprojekt</p><h3>Prüfplan und FMEA</h3>
-      <p>Was muss an einem Frästeil wie oft geprüft werden? Das Beispiel plant es für das Ausgleichsstück aus meiner Technikerarbeit.</p>
+      <p>Was muss an einem Frästeil wie oft geprüft werden?</p>
       <p class="key">Ein hohes Risiko steckt in unserer eigenen Zeichnung: Ein Maß fehlt.</p>
       <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-5" data-open="Prüfplan ansehen">Prüfplan ansehen</button></div>
   </article>
@@ -220,10 +221,10 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
       <p><a href="{{w}}assets/pruefplan-fmea.xlsx" download>Prüfplan und FMEA herunterladen (Excel)</a></p></div></div></div></details>
     <p class="shut"><button type="button">Projekt schließen</button></p>
   </div></div>
-  <article class="card" id="projekt-7">
+  <article class="card mini" id="projekt-7">
     <img src="{{w}}assets/projekt-7.webp" width="1024" height="508" loading="lazy" alt="Handnotiz „Kratzer Deckel links“, daneben die geordnete Meldung mit zwei rot markierten Lücken">
     <div class="lead"><p class="kind">KI-gestütztes Lernprojekt</p><h3>Assistent für Abweichungs&shy;meldungen</h3>
-      <p>Wie wird aus „Kratzer {{Deckel||Tür}} links“ eine einheitliche Meldung? Der Assistent ordnet die Stichworte und zeigt, was noch fehlt.</p>
+      <p>Wie wird aus „Kratzer {{Deckel||Tür}} links“ eine einheitliche Meldung?</p>
       <p class="key">Im Test fand ein Sprachmodell mehr, ordnete aber öfter falsch zu als feste Regeln.</p>
       <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-7" data-open="Assistent ausprobieren">Assistent ausprobieren</button></div>
   </article>
