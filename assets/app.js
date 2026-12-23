@@ -2,6 +2,7 @@
 {
 const $ = s => document.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const en = document.documentElement.lang === 'en', tr = (de, eng) => en ? eng : de;
+const auto = document.documentElement.dataset.fassung === 'auto';
 const num = (v, n) => en ? v.toFixed(n) : v.toFixed(n).replace('.', ','), pc = en ? '%' : ' %';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const press = (list, on) => list.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
@@ -54,6 +55,7 @@ cards.forEach(p => {
   p.panel.querySelector('.body').prepend(line);
 });
 let now = null;
+const tongue = $('.lang a');
 const soft = 'cubic-bezier(.3,.7,.1,1)';
 function state(p) {
   cards.forEach((c, i) => {
@@ -65,6 +67,7 @@ function state(p) {
     tabs3[i].setAttribute('aria-pressed', String(on));
   });
   stage.classList.toggle('open', !!p);
+  tongue.hash = p ? p.card.id : '';
   now = p;
 }
 // Abbild der bisherigen Ansicht, das über der neuen ausblendet
@@ -129,7 +132,13 @@ function unfold(p, open) {
   slide(p.panel, open, shown, v => { p.panel.hidden = !v; });
   if (open) scrollTo({top: scrollY + p.panel.getBoundingClientRect().top - Math.min(260, innerHeight * .3), behavior: still ? 'instant' : 'smooth'});
 }
+// Die Adresse zeigt das offene Projekt, damit sich der Link weitergeben lässt. Zurück schließt es wieder.
 const pick = p => {
+  const open = now !== p;
+  turn(p);
+  if (open) history.pushState(null, '', '#' + p.card.id); else history.replaceState(null, '', '#projekte');
+};
+const turn = p => {
   if (!wide.matches) return unfold(p, now !== p);
   const next = now === p ? null : p, last = now;
   swap(next);
@@ -144,8 +153,9 @@ picks.querySelector('.off').addEventListener('click', () => pick(now));
 stage.addEventListener('keydown', e => { if (e.key === 'Escape' && now && wide.matches) pick(now); });
 
 // Links auf ein Projekt klappen es gleich auf
-const jump = hash => { const p = cards.find(c => '#' + c.card.id === hash); if (p && now !== p) pick(p); return !!p; };
-$$('a[href^="#projekt-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (now && '#' + now.card.id === a.hash) (wide.matches ? stage : now.card).scrollIntoView({behavior: still ? 'instant' : 'smooth'}); else jump(a.hash); }));
+const jump = hash => { const p = cards.find(c => '#' + c.card.id === hash); if (p && now !== p) turn(p); return !!p; };
+addEventListener('popstate', () => { if (!jump(location.hash) && now && ['', '#top', '#projekte'].includes(location.hash)) turn(now); });
+$$('a[href^="#projekt-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (now && '#' + now.card.id === a.hash) (wide.matches ? stage : now.card).scrollIntoView({behavior: still ? 'instant' : 'smooth'}); else pick(cards.find(c => '#' + c.card.id === a.hash)); }));
 if (location.hash.startsWith('#projekt-')) {
   // Der Browser soll nicht selbst zur Karte scrollen, während sich das Projekt öffnet
   const hash = location.hash, plain = location.pathname + location.search;
@@ -175,17 +185,17 @@ function choice(box, names, start, cb) {
 
 // Projekt 1: Prüfnotiz
 const notes = en ? [
-  ['“Left door, scratch below the handle. Length not measured.”', 'Scratch on the left door below the handle.', 'Length and repair status are missing.', 'The note does not support any conclusion about the cause or a completed repair.'],
+  [...(auto ? ['“Left door, scratch below the handle. Length not measured.”', 'Scratch on the left door below the handle.'] : ['“Housing, scratch below the bore. Length not measured.”', 'Scratch on the housing below the bore.']), 'Length and repair status are missing.', 'The note does not support any conclusion about the cause or a completed repair.'],
   ['“Front gap 4.3 mm. Target 3.0 to 4.0 mm.”', 'The reading is 0.3 mm above the stated upper limit.', 'Which part and which measuring point are meant?', 'Comparing a value with a limit follows a fixed rule. The assignment to the measuring point needs checking.'],
   ['“Connector at the sensor not fully in? Check again.”', 'Connector seating at the sensor unclear. Recheck required.', 'Sensor position and result of the recheck are missing.', 'The suspicion stays recognisable as such. No defect has been confirmed yet.']
 ] : [
-  ['„Tür links, Kratzer unter dem Griff. Länge nicht gemessen.“', 'Kratzer an der linken Tür unterhalb des Griffs.', 'Länge und Bearbeitungsstatus fehlen.', 'Eine Ursache oder eine abgeschlossene Reparatur lässt sich aus der Notiz nicht ableiten.'],
+  [...(auto ? ['„Tür links, Kratzer unter dem Griff. Länge nicht gemessen.“', 'Kratzer an der linken Tür unterhalb des Griffs.'] : ['„Gehäuse, Kratzer unter der Bohrung. Länge nicht gemessen.“', 'Kratzer am Gehäuse unterhalb der Bohrung.']), 'Länge und Bearbeitungsstatus fehlen.', 'Eine Ursache oder eine abgeschlossene Reparatur lässt sich aus der Notiz nicht ableiten.'],
   ['„Fuge vorne 4,3 mm. Soll 3,0 bis 4,0 mm.“', 'Die Messung liegt 0,3 mm über der angegebenen Obergrenze.', 'Welches Bauteil und welcher Messpunkt sind gemeint?', 'Der Grenzwertvergleich folgt einer festen Regel. Die Zuordnung zum Messpunkt muss geprüft werden.'],
   ['„Stecker am Sensor nicht ganz drin? Noch mal prüfen.“', 'Sitz der Steckverbindung am Sensor unklar. Nachprüfung erforderlich.', 'Sensorposition und Ergebnis der Nachprüfung fehlen.', 'Der Verdacht bleibt als solcher erkennbar. Ein Fehler ist noch nicht bestätigt.']
 ];
 const pics = $$('#pics img');
 const note = i => { pics.forEach((p, k) => p.classList.toggle('on', k === i)); $('#src').textContent = notes[i][0]; $('#draft').innerHTML = tr(['Entwurf', 'Offene Angaben', 'Fachliche Prüfung'], ['Draft', 'Missing details', 'Expert review']).map((h, k) => `<div${k === 1 ? ' class="miss"' : ''}><b>${h}</b><p>${notes[i][k + 1]}</p></div>`).join(''); };
-choice('#cases', tr(['Oberfläche', 'Spaltmaß', 'Steckverbindung'], ['Surface', 'Panel gap', 'Connector']), 0, note); note(0);
+choice('#cases', tr(['Oberfläche', 'Spaltmaß', 'Steckverbindung'], ['Surface', auto ? 'Panel gap' : 'Gap', 'Connector']), 0, note); note(0);
 
 // Projekt 2: Mittelwerte und Konfidenzintervalle aus dem Projektbericht (Tabellen 3 und 4)
 const thru = [[16.64, 16.60, 16.62], [16.06, 16.11, 16.06], [15.55, 15.59, 15.53]];
@@ -211,20 +221,52 @@ const setT = choice('#time', ['20 s', '60 s', '180 s'], t, i => { t = i; draw();
 plot.addEventListener('click', e => { const g = e.target.closest('.hit'); if (g) { const b = +g.dataset.b; setQ(+g.dataset.a); setT(b); } });
 const plotSize = new ResizeObserver(draw); plotSize.observe(plot);
 
-// Projekt 3: Netzplan
-const days = $('#days');
-$('#gantt').innerHTML = tr(['Ablauf', 'Zeichnung', 'Material', 'Layoutprüfung'], ['Process', 'Drawing', 'Materials', 'Layout review']).map(n => `<li>${n}<div><i></i></div></li>`).join('');
-function plan() {
-  const n = +days.value, both = Math.max(n, 4);
-  [[0, 2, 1], [2, n, n >= 4], [2, 4, n <= 4], [2 + both, 1, 1]].forEach(([s, d, c], i) => {
-    const el = $$('#gantt li')[i], bar = el.querySelector('i');
-    el.classList.toggle('crit', !!c); bar.style.setProperty('--s', s); bar.style.setProperty('--d', d); bar.innerHTML = d === 1 ? '1' : d + tr('<em> Tage</em>', '<em> days</em>');
+// Projekt 3: Arbeitsproben aus dem Technikerprojekt
+const views = $$('#views button'), panes = $$('.view');
+views.forEach((b, i) => b.addEventListener('click', () => { press(views, b); panes.forEach((p, k) => { p.hidden = k !== i; }); }));
+// rows: Name, Beginn, Länge, blau, Wert; span: Länge der Achse
+const bars = (el, rows, span) => {
+  if (!el.children.length) el.innerHTML = rows.map(() => '<li><span></span><div><i></i></div><b></b></li>').join('');
+  rows.forEach(([name, from, len, hot, val], i) => {
+    const li = el.children[i], bar = li.querySelector('i');
+    li.classList.toggle('crit', hot); li.querySelector('span').textContent = name; li.querySelector('b').textContent = val;
+    bar.style.left = 100 * from / span + '%'; bar.style.width = 100 * len / span + '%';
   });
-  days.setAttribute('aria-valuetext', n + (n === 1 ? tr(' Tag', ' day') : tr(' Tage', ' days')));
-  $('#total').textContent = both + 3;
-  $('#path').textContent = n === 4 ? tr('Beide parallelen Vorgänge sind kritisch.', 'Both parallel tasks are critical.') : n > 4 ? tr('Die Zeichnung bestimmt den Beginn der Layoutprüfung.', 'The drawing determines when the layout review can start.') : tr('Die Materialplanung braucht vier Tage. Eine schnellere Zeichnung verkürzt hier nichts.', 'Materials planning takes four days. A faster drawing does not shorten this schedule.');
+};
+// Vorgabezeiten in Minuten aus der REFA-Zeitaufnahme
+const crew = $('#crew'), work = [.5029, .4026, 2.1629, .6348, .4236];
+const jobs = tr(['1 Heizelement', '2 Schalter, Fühler', '3 Deckel, Anschlüsse', '4 Kabel, Funktionstest', '5 Verpackung'], ['1 Heating element', '2 Switch, sensor', '3 Lid, connections', '4 Cable, function test', '5 Packaging']);
+function team() {
+  const n = +crew.value, each = work.map((m, i) => i === 2 ? m / n : m), slow = Math.max(...each);
+  bars($('#steps'), jobs.map((j, i) => [j, 0, each[i], each[i] === slow, num(each[i], 2) + ' min']), 2.2);
+  $('#rate-h').textContent = Math.round(60 / slow);
+  crew.setAttribute('aria-valuetext', n + (n === 1 ? tr(' Person', ' person') : tr(' Personen', ' people')));
+  $('#crew-say').textContent = n === 1 ? tr('Alle anderen warten auf Arbeitsplatz 3.', 'Everyone else waits for station 3.') : n < 4 ? tr(`Mit ${n} Personen bleibt Arbeitsplatz 3 der Engpass.`, `With ${n} people, station 3 is still the bottleneck.`) : n === 4 ? tr('So haben wir geplant. Der Engpass liegt jetzt bei Arbeitsplatz 4.', 'This was our plan. The bottleneck is now station 4.') : tr('Die fünfte Person bringt nichts, Arbeitsplatz 4 gibt den Takt vor.', 'A fifth person adds nothing, station 4 sets the pace.');
+}
+crew.addEventListener('input', team); team();
+const days = $('#days');
+function plan() {
+  const n = +days.value, box = n + 1, load = Math.max(20, box), end = load + 38, d = v => v + (v === 1 ? tr(' Tag', ' day') : tr(' Tage', ' days'));
+  bars($('#gantt'), tr(['Bauteile beschaffen', 'Anlage verpacken', 'Container beschaffen', 'Container beladen', 'Seetransport', 'Umrüsten, Probebetrieb', 'Montage'], ['Procure parts', 'Pack equipment', 'Procure container', 'Load container', 'Sea transport', 'Refit and trial run', 'Installation'])
+    .map((name, i) => { const [s, l, c] = [[0, 15, box <= 20], [15, 5, box <= 20], [0, box, box >= 20], [load, 2, true], [load + 2, 21, true], [load + 23, 8, true], [load + 31, 7, true]][i]; return [name, s, l, c, d(l)]; }), 64);
+  days.setAttribute('aria-valuetext', d(n));
+  $('#total').textContent = end;
+  $('#path').textContent = d(n) + tr(' Lieferzeit. ', ' delivery time. ') + (box < 20 ? tr(`Der Container hat noch ${d(20 - box)} Puffer.`, `The container still has ${d(20 - box)} of slack.`) : box === 20 ? tr('Kein Puffer mehr, beide Wege sind kritisch.', 'No slack left, both paths are critical.') : tr(`Der Container verschiebt den Endtermin um ${d(box - 20)}.`, `The container delays completion by ${d(box - 20)}.`));
 }
 days.addEventListener('input', plan); plan();
+// Zeichnung des Ausgleichsstücks, Maße in mm, y zeigt nach oben
+{
+  const Y = y => 74 - y, L = (x1, y1, x2, y2) => `M${x1} ${Y(y1)}L${x2} ${Y(y2)}`, tip = (x, y, a) => `<path class="tip" transform="translate(${x} ${Y(y)}) rotate(${a})" d="M0 0L-3.4 .75V-.75Z"/>`;
+  const across = (x, y, from) => `<path d="${L(0, y, x, y)}${L(x, from, x, y + (y > 40 ? 1.5 : -1.5))}"/>${tip(0, y, 180)}${tip(x, y, 0)}<text x="${x / 2}" y="${Y(y + 1.2)}">${x}</text>`;
+  const up = (y, x, from) => `<path d="${L(x, 0, x, y)}${L(from, y, x + 1.5, y)}"/>${tip(x, 0, 90)}${tip(x, y, -90)}<text transform="translate(${x - 1.2} ${Y(y / 2)}) rotate(-90)">${y}</text>`;
+  $('#cad').setAttribute('viewBox', '-4 -57 170 160');
+  $('#cad').innerHTML = `<path class="part" fill-rule="evenodd" d="M0 74H110V23H99L88 33A4 4 0 0 1 84 37H83A9 9 0 0 1 65 37V33.6L41 0H0ZM42 55H93A4 4 0 0 1 93 63H42A4 4 0 0 1 42 55Z"/><g>` +
+    `<path d="${L(0, 74, 0, 124.5)}${L(0, 0, 0, -26.5)}${L(110, 0, 162, 0)}"/>` +
+    [[41, 83, 74], [65, 91, 40.4], [83, 99, 37], [84, 107, 37], [88, 115, 41], [99, 123, 51]].map(a => across(...a)).join('') + [[42, -9, 15], [93, -17, 15], [110, -25, 0]].map(a => across(...a)).join('') +
+    [[15, 120, 93], [37, 130, 84], [41, 140, 88], [51, 150, 110], [74, 160, 41]].map(a => up(...a)).join('') +
+    `<path d="${L(30, 11, 30, 19)}${L(28.5, 19, 42, 19)}${L(28.5, 11, 42, 11)}"/>${tip(30, 11, 90)}${tip(30, 19, -90)}<text transform="translate(28.8 ${Y(15)}) rotate(-90)">8</text>` +
+    `<path d="${L(57, 22, 67.3, 31)}${L(98, 27, 86.83, 38.17)}"/>${tip(67.3, 31, -41)}${tip(86.83, 38.17, -135)}<text x="55" y="${Y(23.5)}">R9</text><text x="101" y="${Y(24)}">R4</text><text x="18" y="${Y(44)}">t = 4</text></g>`;
+}
 
 // Berufspraxis: Spaltmaß
 const mm = $('#mm');
@@ -257,7 +299,7 @@ $('#copy').addEventListener('click', async e => {
   setTimeout(() => { b.textContent = tr('Kopieren', 'Copy'); }, 2500);
 });
 // Kontaktformular: sendet über Web3Forms an Jans Postfach. Vorher prüft der Browser die Absenderadresse, ohne externe Abfrage.
-const form = $('#form'), mail = $('#f-mail'), err = $('#f-err'), sent = $('#sent'), send = $('#form [type=submit]'), opened = Date.now();
+const form = $('#form'), mail = $('#f-mail'), err = $('#f-err'), sent = $('#sent'), send = $('#form [type=submit]');
 const disposable = 'mailinator.com guerrillamail.com guerrillamail.de guerrillamail.net sharklasers.com grr.la 10minutemail.com 10minutemail.net 10minemail.com temp-mail.org temp-mail.io tempmail.com tempmail.net tempmail.de tempmailo.com yopmail.com yopmail.fr yopmail.net trashmail.com trashmail.de trashmail.net trash-mail.com wegwerfmail.de wegwerfmail.net wegwerfemail.de einrot.com spambog.com spambog.de muellmail.com byom.de mytemp.email maildrop.cc getnada.com nada.email dispostable.com throwawaymail.com mohmal.com emailondeck.com fakeinbox.com mintemail.com mailnesia.com tempr.email discard.email minuteinbox.com spam4.me mailcatch.com burnermail.io'.split(' ');
 const pattern = /^[^\s@"(),:;<>[\]\\]{1,64}@((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63})$/i;
 const problem = value => {
@@ -277,7 +319,7 @@ mail.addEventListener('input', () => warn(''));
 form.addEventListener('submit', async e => {
   e.preventDefault(); sent.hidden = true;
   const data = Object.fromEntries(new FormData(form)), text = send.textContent, bad = problem(data.email);
-  if (data.botcheck || Date.now() - opened < 3000) { report(true, data.email); form.reset(); return; }
+  if (data.botcheck) { report(false); return; }
   if (bad) { warn(bad); mail.focus(); return; }
   send.disabled = true; send.textContent = tr('Wird gesendet …', 'Sending …');
   try {

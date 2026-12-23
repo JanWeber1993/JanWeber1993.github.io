@@ -1,5 +1,5 @@
 'use strict';
-// Lichttunnel: Ein weicher Schimmer wandert über die Karosserie. Ohne WebGL bleiben die beiden Standbilder stehen.
+// Lichttunnel: Ein weicher Schimmer wandert über das Bauteil. Ohne WebGL bleiben die beiden Standbilder stehen.
 {
 const root = document.documentElement, box = document.querySelector('#car'), cv = document.querySelector('#gl');
 const word = document.querySelector('.word'), hero = document.querySelector('#hero'), knob = document.querySelector('#light');
@@ -22,7 +22,7 @@ knob.addEventListener('click', () => {
   try { localStorage.setItem('jw.light', next); } catch {}
   if (wave) wave.skipTransition();
   if (!document.startViewTransition || still) { flip(); return; }
-  // Solange die Lichtwelle läuft, steht das Auto still. Das hält den Wechsel flüssig.
+  // Solange die Lichtwelle läuft, steht das Bild still. Das hält den Wechsel flüssig.
   const mine = wave = document.startViewTransition(flip);
   mine.ready.catch(() => {});
   mine.finished.finally(() => { if (wave === mine) wave = null; });
@@ -32,12 +32,12 @@ const FRAG = `precision mediump float;varying vec2 v;uniform sampler2D N,D,M;uni
 void main(){
   vec4 n=texture2D(N,v),d=texture2D(D,v);
   float solid=smoothstep(.93,1.,n.a)*smoothstep(.93,1.,d.a);
-  vec4 m=texture2D(M,v);                            // r: Umriss der Karosserie, g: weiche Helligkeit
-  float lum=m.g,k=smoothstep(.31,.45,v.x);          // k: Übergang von der Zeichnung zum Lack
+  vec4 m=texture2D(M,v);                            // r: Umriss des Bauteils, g: weiche Helligkeit
+  float lum=m.g,k=smoothstep(.31,.45,v.x);          // k: Übergang von der Zeichnung zum Metall
   float front=m.r*(1.-k), body=solid*smoothstep(.35,.44,v.x); solid*=k;
   float u=v.x+(v.y-.5)*.3+(mix(.62,lum,k)-.5)*.24-L;           // helle Flächen krümmen die Spiegelung
   float glow=exp(-u*u/.009), wide=exp(-u*u/.05);     // ein weicher Schimmer: heller Kern, breiter Auslauf
-  float gloss=smoothstep(.10,.50,lum);               // Reifen und Schächte bleiben dunkel
+  float gloss=smoothstep(.10,.50,lum);               // Schrauben und Schatten bleiben dunkel
   // Dunkel: der Lack leuchtet auf, die Zeichnung glimmt
   vec3 nc=n.rgb+solid*mix(.35,1.,gloss)*d.rgb*(glow*.55+wide*.38);
   float w=1.+(1.-solid)*wide*.8, na=min(1.,n.a*w); nc*=w;
@@ -91,7 +91,7 @@ function tick(now) {
   paint();
   requestAnimationFrame(tick);
 }
-const form = new Image(); form.src = new URL('car-form.webp', document.currentScript.src);
+const form = new Image(); form.src = new URL(document.documentElement.dataset.fassung === 'auto' ? 'automotive/car-form.webp' : 'teil-form.webp', document.currentScript.src);
 const imgs = [...box.querySelectorAll('img'), form];
 Promise.all(imgs.map(i => i.decode())).then(() => {
   if (!start(imgs) || still) return;
@@ -102,7 +102,7 @@ Promise.all(imgs.map(i => i.decode())).then(() => {
   eye.observe(box);
   last = performance.now(); requestAnimationFrame(tick);
 }).catch(() => {});
-// Beim Scrollen sinkt der Schriftzug hinter das Auto
+// Beim Scrollen sinkt der Schriftzug hinter das Bauteil
 if (!still) addEventListener('scroll', () => { word.style.transform = `translateY(${Math.min(scrollY * .3, box.clientHeight * .3)}px)`; }, {passive: true});
 theme();
 }
