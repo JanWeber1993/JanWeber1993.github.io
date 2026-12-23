@@ -45,7 +45,7 @@ const picks = document.createElement('div');
 picks.className = 'picks';
 picks.innerHTML = cards.map(p => `<button type="button" aria-controls="${p.panel.id}">${p.card.querySelector('h3').textContent.replace(/\u00ad/g, '')}</button>`).join('') + `<button type="button" class="off">${tr('Schließen', 'Close')}</button>`;
 stage.querySelector('.cards').before(picks);
-const tabs3 = $$('button:not(.off)', picks);
+const chips = $$('button:not(.off)', picks);
 // Frage und Kernergebnis der Karte stehen auch über dem geöffneten Projekt
 cards.forEach(p => {
   const line = document.createElement('p'), key = document.createElement('b');
@@ -64,7 +64,7 @@ function state(p) {
     c.card.classList.toggle('on', on);
     c.btn.setAttribute('aria-expanded', String(on));
     c.btn.textContent = on ? tr('Schließen', 'Close') : c.btn.dataset.open;
-    tabs3[i].setAttribute('aria-pressed', String(on));
+    chips[i].setAttribute('aria-pressed', String(on));
   });
   stage.classList.toggle('open', !!p);
   tongue.hash = p ? p.card.id : '';
@@ -142,11 +142,11 @@ const turn = p => {
   if (!wide.matches) return unfold(p, now !== p);
   const next = now === p ? null : p, last = now;
   swap(next);
-  (next ? tabs3[cards.indexOf(next)] : last.btn).focus({preventScroll: true});
+  (next ? chips[cards.indexOf(next)] : last.btn).focus({preventScroll: true});
 };
 cards.forEach((p, i) => {
   p.btn.addEventListener('click', () => pick(p));
-  tabs3[i].addEventListener('click', () => { if (now !== p) pick(p); });
+  chips[i].addEventListener('click', () => { if (now !== p) pick(p); });
   p.panel.querySelector('.shut button').addEventListener('click', () => { pick(p); p.card.scrollIntoView({behavior: still ? 'instant' : 'smooth'}); p.btn.focus({preventScroll: true}); });
 });
 picks.querySelector('.off').addEventListener('click', () => pick(now));
@@ -254,6 +254,41 @@ function plan() {
   $('#path').textContent = d(n) + tr(' Lieferzeit. ', ' delivery time. ') + (box < 20 ? tr(`Der Container hat noch ${d(20 - box)} Puffer.`, `The container still has ${d(20 - box)} of slack.`) : box === 20 ? tr('Kein Puffer mehr, beide Wege sind kritisch.', 'No slack left, both paths are critical.') : tr(`Der Container verschiebt den Endtermin um ${d(box - 20)}.`, `The container delays completion by ${d(box - 20)}.`));
 }
 days.addEventListener('input', plan); plan();
+// Projekt 4: 500 simulierte Prüfungen, dieselben Werte wie in pruefdaten.zip (Startwert 127)
+{
+  let seed = 127;
+  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const checks = Array.from({length: 500}, (_, i) => {
+    const line = i % 2, phase = i < 250 ? 0 : 1;
+    const gap = +(3.5 + (line && !phase ? .36 : 0) + .16 * Math.sqrt(-2 * Math.log(rand())) * Math.cos(6.283185 * rand())).toFixed(2), r = rand();
+    return {i, line, phase, gap, type: gap < 3 || gap > 4 ? 1 : r < .055 ? 0 : r < .08 ? 2 : r < .096 ? 3 : r < .1 ? 4 : -1};
+  });
+  const types = tr(['Oberfläche', 'Spaltmaß', 'Stecker', 'Montage', 'Sonstige'], ['Surface', 'Gap', 'Connector', 'Assembly', 'Other']);
+  const dots = $('#dots'), boxes = [$('#dots-box'), $('#pareto-box')];
+  let line = 2, phase = 1;
+  const hit = c => (!line || c.line === line - 1) && (!phase || c.phase === phase - 1);
+  const show = () => {
+    const x = checks.filter(hit), n = x.length, bad = x.filter(c => c.type >= 0).length;
+    const mean = x.reduce((s, c) => s + c.gap, 0) / n, sd = Math.sqrt(x.reduce((s, c) => s + (c.gap - mean) ** 2, 0) / (n - 1));
+    $('#fpy').textContent = num(100 - 100 * bad / n, 1) + pc;
+    $('#fpy-say').textContent = tr(`${n - bad} von ${n} Teilen. Mittelwert ${num(mean, 2)} mm, Ppk ${num(Math.min(4 - mean, mean - 3) / (3 * sd), 2)}`, `${n - bad} of ${n} parts. Mean ${num(mean, 2)} mm, Ppk ${num(Math.min(4 - mean, mean - 3) / (3 * sd), 2)}`);
+    const list = types.map((name, k) => [name, x.filter(c => c.type === k).length]).sort((a, b) => b[1] - a[1]);
+    let sum = 0;
+    bars($('#pareto'), list.map(([name, k], i) => [name, 0, k, !i, `${k} (${Math.round(100 * (sum += k) / bad)}${pc})`]), list[0][1]);
+    if (!dots.clientWidth) return;
+    const k = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16, W = dots.clientWidth / k, L = 34, X = i => L + 8 + i * (W - L - 16) / 499, Y = v => 262 - (v - 2.9) * 165;
+    dots.setAttribute('viewBox', `0 0 ${W} 300`);
+    dots.innerHTML = `<text x="0" y="14">${tr('Spaltmaß in mm', 'Gap in mm')}</text><rect x="${L}" y="${Y(4)}" width="${W - L}" height="${Y(3) - Y(4)}" fill="var(--soft)"/>` +
+      [3, 3.5, 4].map(v => `<path d="M${L} ${Y(v)}H${W}" stroke="var(--${v === 3.5 ? 'rule' : 'steel'})"/><text x="0" y="${Y(v) + 5}">${num(v, 1)}</text>`).join('') +
+      `<path d="M${X(249.5)} 24V270" stroke="var(--mut)" stroke-dasharray="4 5"/>` + [1, 2].map(p => `<text x="${X(p === 1 ? 125 : 375)}" y="292" text-anchor="middle">${tr('Zeitraum', 'Period')} ${p}</text>`).join('') +
+      [...checks].sort((a, b) => hit(a) - hit(b)).map(c => { const on = hit(c), out = c.type === 1; return `<circle cx="${X(c.i).toFixed(1)}" cy="${Y(c.gap).toFixed(1)}" r="${on ? out ? 4.5 : 3.5 : 2.5}" fill="var(--${on ? out ? 'red' : 'blue' : 'rule'})"/>`; }).join('');
+  };
+  choice('#line', tr(['Beide', 'Linie A', 'Linie B'], ['Both', 'Line A', 'Line B']), line, i => { line = i; show(); });
+  choice('#phase', tr(['Beide', '1', '2'], ['Both', '1', '2']), phase, i => { phase = i; show(); });
+  choice('#chart', tr(['Messwerte', 'Fehlerarten'], ['Readings', 'Defect types']), 0, i => { boxes.forEach((b, k) => { b.hidden = k !== i; }); show(); });
+  show(); new ResizeObserver(show).observe(dots);
+}
+
 // Zeichnung des Ausgleichsstücks, Maße in mm, y zeigt nach oben
 {
   const Y = y => 74 - y, L = (x1, y1, x2, y2) => `M${x1} ${Y(y1)}L${x2} ${Y(y2)}`, tip = (x, y, a) => `<path class="tip" transform="translate(${x} ${Y(y)}) rotate(${a})" d="M0 0L-3.4 .75V-.75Z"/>`;
