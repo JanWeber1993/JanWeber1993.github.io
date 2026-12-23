@@ -163,7 +163,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
       <div><h4>Was wir erarbeitet haben</h4><p><b>Montage:</b> Ein Wasserkocher braucht gut vier Minuten. Mehr als die Hälfte davon entfällt auf Arbeitsschritt 3, deshalb arbeiten dort vier Personen parallel.</p><p><b>Termine:</b> Von der Bestellung bis zur montierten Anlage vergehen 58 Arbeitstage. Der Container hat 16 Tage Puffer, die Bauteile haben keinen.</p><p><b>Kosten:</b> Die Kalkulation des Teams blieb einschließlich 15&nbsp;% Gewinn unter dem Budget.</p></div></div></div></details>
     <p class="shut"><button type="button">Projekt schließen</button></p>
   </div></div>
-  <h2 class="group">Eigene Lernprojekte <span>mit KI-Unterstützung umgesetzt</span></h2>
+  <h2 class="group">Eigene Lernprojekte <span>mit KI-Unterstützung</span></h2>
   <article class="card mini" id="projekt-4">
     <img src="{{w}}assets/projekt-4.webp" width="1024" height="508" loading="lazy" alt="Messwerte als Punkte zwischen zwei Toleranzgrenzen, einige liegen darüber">
     <div class="lead"><p class="kind">KI-gestütztes Lernprojekt</p><h3>Analyse von Prüfdaten</h3>
