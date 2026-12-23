@@ -189,8 +189,6 @@ if($('#duration')){
 if ($('.time')) {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cards = all('.tl'), years = all('.yr'), btn = $('#tlAll');
-  // Am Handy starten alle Stationen zugeklappt
-  if (window.matchMedia('(max-width: 800px)').matches) cards.forEach(c => { c.open = false; });
   const span = c => [Number(c.dataset.from), Number(c.dataset.to)];
   const wanted = new Map(cards.map(c => [c, c.open]));
   function label() { btn.textContent = cards.every(c => wanted.get(c)) ? btn.dataset.close : btn.dataset.open; }
@@ -227,44 +225,23 @@ if ($('.time')) {
 }
 
 // Kontaktformular: sendet über Web3Forms an Jans Postfach. Vorher wird die Absenderadresse geprüft
-// (Schreibweise, Wegwerf-Anbieter, ob die Domain E-Mails empfangen kann).
+// (Schreibweise, Wegwerf-Anbieter), nur im Browser und ohne externe Abfrage.
 if ($('#messageForm')) {
   const form = $('#messageForm'), mail = $('#senderMail'), error = $('#mailError'), sent = $('#sent');
   const submit = form.querySelector('[type=submit]'), opened = Date.now();
   const address = $('.email a').textContent;
   const problems = {
     format: tr('Bitte geben Sie eine gültige E-Mail-Adresse ein.', 'Please enter a valid email address.'),
-    disposable: tr('Bitte nutzen Sie Ihre reguläre E-Mail-Adresse, keine Wegwerf-Adresse.', 'Please use your regular email address, not a disposable one.'),
-    domain: tr('An diese Adresse können keine E-Mails zugestellt werden. Bitte prüfen Sie die Schreibweise.', 'Emails cannot be delivered to this address. Please check the spelling.')
+    disposable: tr('Bitte nutzen Sie Ihre reguläre E-Mail-Adresse, keine Wegwerf-Adresse.', 'Please use your regular email address, not a disposable one.')
   };
   const disposable = 'mailinator.com guerrillamail.com guerrillamail.de guerrillamail.net sharklasers.com grr.la 10minutemail.com 10minutemail.net 10minemail.com temp-mail.org temp-mail.io tempmail.com tempmail.net tempmail.de tempmailo.com yopmail.com yopmail.fr yopmail.net trashmail.com trashmail.de trashmail.net trash-mail.com wegwerfmail.de wegwerfmail.net wegwerfemail.de einrot.com spambog.com spambog.de muellmail.com byom.de mytemp.email maildrop.cc getnada.com nada.email dispostable.com throwawaymail.com mohmal.com emailondeck.com fakeinbox.com mintemail.com mailnesia.com tempr.email discard.email minuteinbox.com spam4.me mailcatch.com burnermail.io'.split(' ');
   const pattern = /^[^\s@"(),:;<>[\]\\]{1,64}@((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63})$/i;
-  const lookups = new Map();
-  async function dns(domain, type) {
-    const reply = await fetch('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(domain) + '&type=' + type,
-      {headers: {Accept: 'application/dns-json'}, signal: AbortSignal.timeout?.(4000)});
-    if (!reply.ok) throw new Error('dns ' + reply.status);
-    return reply.json();
-  }
-  async function lookUp(domain) {
-    try {
-      const mx = await dns(domain, 'MX');
-      if (mx.Status === 3) return 'domain';
-      if (mx.Status !== 0) return '';
-      const hosts = (mx.Answer || []).filter(a => a.type === 15);
-      // "Null-MX" (0 .) heißt: Die Domain nimmt keine E-Mails an
-      if (hosts.length) return hosts.every(a => /^0\s+\.?$/.test(String(a.data).trim())) ? 'domain' : '';
-      const a = await dns(domain, 'A');
-      return a.Status !== 0 || (a.Answer || []).some(x => x.type === 1) ? '' : 'domain';
-    } catch { return ''; } // Prüfdienst nicht erreichbar: Nachricht nicht blockieren
-  }
-  async function check(value) {
+  function check(value) {
     const match = pattern.exec(value.trim());
     if (!match) return 'format';
     const domain = match[1].toLowerCase();
     if (disposable.some(d => domain === d || domain.endsWith('.' + d))) return 'disposable';
-    if (!lookups.has(domain)) lookups.set(domain, lookUp(domain));
-    return lookups.get(domain);
+    return '';
   }
   function showProblem(problem) {
     error.textContent = problem ? problems[problem] : '';
@@ -278,12 +255,7 @@ if ($('#messageForm')) {
     sent.classList.toggle('failed', !ok);
     sent.hidden = false;
   }
-  mail.addEventListener('blur', async () => {
-    const value = mail.value;
-    if (!value.trim()) return;
-    const problem = await check(value);
-    if (mail.value === value) showProblem(problem);
-  });
+  mail.addEventListener('blur', () => { if (mail.value.trim()) showProblem(check(mail.value)); });
   mail.addEventListener('input', () => showProblem(''));
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -295,7 +267,7 @@ if ($('#messageForm')) {
     submit.disabled = true;
     submit.textContent = tr('Wird gesendet …', 'Sending …');
     try {
-      const problem = await check(data.email);
+      const problem = check(data.email);
       if (problem) { showProblem(problem); mail.focus(); return; }
       const reply = await fetch(form.action, {
         method: 'POST',
