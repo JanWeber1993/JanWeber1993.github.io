@@ -1,43 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manufacturing Process Simulation &amp; Optimisation – Jan Weber</title>
-<meta name="claude:search" content="Persönliche Website und Portfolio eines Ingenieurs aus Produktion, Qualitätsmanagement und digitaler Transformation, auf Deutsch und Englisch. Besucher lesen Profil, interaktive Karriere-Zeitleiste, Kompetenzfelder, Projektseiten und Kontakt. Dunkler anthrazitfarbener Kopfbereich mit Fahrzeug-Linienzeichnung und Datenfluss, elektrisch blaue Akzente. Auch Online-Lebenslauf oder Personal-Brand-Seite.">
-<meta name="description" content="Excel simulation of an assembly cell: how do rework rate and andon response time affect FPY and throughput?">
-
-<meta property="og:title" content="Manufacturing Process Simulation &amp; Optimisation – Jan Weber"><meta property="og:description" content="Excel simulation of an assembly cell: how do rework rate and andon response time affect FPY and throughput?"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB">
-
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulating an assembly cell | Jan Weber</title>
+<meta name="description" content="How do rework and response times affect throughput? I analysed the scenarios statistically in Excel.">
+<link rel="canonical" href="https://janweber1993.github.io/en/projects/production-simulation.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Simulating an assembly cell | Jan Weber"><meta property="og:description" content="How do rework and response times affect throughput? I analysed the scenarios statistically in Excel."><meta property="og:url" content="https://janweber1993.github.io/en/projects/production-simulation.html"><meta property="og:image" content="https://janweber1993.github.io/assets/vorschau.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080f1c">
+<script>
+(() => {
+  const page = document.documentElement;
+  let mode = new URLSearchParams(location.search).get("theme");
+  if (mode !== "light" && mode !== "dark") {
+    try { mode = localStorage.getItem("jw.theme"); } catch {}
+  }
+  if (mode === "light") {
+    page.dataset.theme = mode;
+    document.querySelector('meta[name=theme-color]').content='#f1f6fc';
+  }
+})();
+</script>
+<link rel="alternate" hreflang="de" href="https://janweber1993.github.io/projekte/produktionssimulation.html"><link rel="alternate" hreflang="en" href="https://janweber1993.github.io/en/projects/production-simulation.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/jw.svg">
+<link rel="preload" href="../../assets/inter-700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../../assets/style.css">
-<script>(function(){var th=null;try{th=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.mode=(th==='light'||th==='dark')?th:'dark'})()</script>
-
+<script defer src="../../assets/app.js"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="in">
-<a class="brand" href="../../en/"><i>JW</i>Jan Weber</a>
-<nav class="links" id="links" aria-label="Main navigation"><a class="l" href="../../en/#about">About</a><a class="l" href="../../en/#experience">Experience</a><a class="l" href="../../en/#expertise">Expertise</a><a class="l" href="../../en/#projects">Projects</a><a class="l" href="../../en/#insights">Insights</a><a class="l" href="../../en/#contact">Contact</a></nav>
-<a class="ib" href="../../projekte/produktionssimulation.html" hreflang="de" lang="de" title="Deutsch">DE</a>
-<button class="ib" id="theme" type="button" aria-label="Toggle colour scheme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button>
-<button class="ib mb" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
-</div></header>
-<main id="main">
-<section class="band ph"><div class="in">
-<a class="crumb" href="../#projects">← Back to overview</a>
-<p class="k">Master&#39;s project</p><h1>Manufacturing Process Simulation &amp; Optimisation</h1>
-<div class="tags"><span>Simulation</span><span>ANOVA</span><span>FPY</span><span>Throughput</span><span>Excel</span></div></div></section>
-<section class="band"><div class="in">
-<div class="sec"><h2>Context</h2><div><p>In clocked assembly lines, rework and the response time to disruptions affect the performance of the whole system. Their interaction is hard to isolate in daily operations.</p></div></div><div class="sec"><h2>Problem</h2><div><p>How strongly do rework rates and andon response times affect key production KPIs, individually and in interaction?</p></div></div><div class="sec"><h2>Objective</h2><div><p>To quantitatively assess the effect of different process parameters on the performance of a manufacturing system.</p></div></div><div class="sec"><h2>Approach</h2><div><ol><li>Building an Excel-based simulation model of an assembly cell</li><li>Scenarios with rework rates of 1%, 3% and 5%</li><li>Andon response times of 20, 60 and 180 seconds</li><li>Statistical evaluation with two-way ANOVA</li></ol></div></div>
-<div class="sec"><h2>Methods and tools</h2><div class="chips" style="margin:0"><span>Discrete event simulation</span><span>Scenario analysis</span><span>Microsoft Excel</span><span>Two-way ANOVA</span><span>First pass yield</span><span>Throughput</span><span>Rework rate</span></div></div>
-<div class="sec"><h2>Results</h2><div><p>The project provides a model and a statistical procedure for comparing parameter effects. No concrete savings in a real plant are claimed.</p></div></div><div class="sec"><h2>Industrial relevance</h2><div><p>Helps prioritise: is it better to reduce rework or to respond faster to disruptions?</p></div></div>
-<div class="sec"><h2>Process Lab</h2><div style="max-width:none"><div class="vizbox"><h3>Try the process levers</h3><p class="small">A simplified model of an 8-hour shift: change the parameters and compare them with the reference scenario. Illustrative assumptions, not the results of the original simulation and not real production data.</p><div class="lab" id="lab"><div class="ctl"><label for="lr"><span>Rework rate</span><output id="lr_o" for="lr"></output></label><input type="range" id="lr" min="1" max="10" step="0.5" value="3"><div class="ends"><span>1%</span><span>10%</span></div><label for="la"><span>Andon response time</span><output id="la_o" for="la"></output></label><input type="range" id="la" min="20" max="180" step="10" value="60"><div class="ends"><span>20&nbsp;s</span><span>180&nbsp;s</span></div><label for="le"><span>Stoppages per shift</span><output id="le_o" for="le"></output></label><input type="range" id="le" min="0" max="25" step="1" value="10"><div class="ends"><span>0</span><span>25</span></div><label for="lc"><span>Cycle time</span><output id="lc_o" for="lc"></output></label><input type="range" id="lc" min="90" max="240" step="10" value="150"><div class="ends"><span>90&nbsp;s</span><span>240&nbsp;s</span></div><button type="button" class="btn o" id="lreset">Reset</button></div><div class="res"><div class="kpis"><div class="kpi"><span>First Pass Yield</span><strong id="lfpy"></strong><em id="lfpyd"></em></div><div class="kpi"><span>Good units per shift</span><strong id="lgood"></strong><em id="lgoodd"></em></div><div class="kpi"><span>Downtime</span><strong id="ldown"></strong><em id="ldownd"></em></div></div><h4>Output compared</h4><div class="cmp"><span>Reference</span><div class="t"><i id="lbref"></i></div><b id="lnref"></b></div><div class="cmp"><span>Scenario</span><div class="t"><i id="lbsc" class="sc"></i></div><b id="lnsc"></b></div><p class="small" style="margin:8px 0 0">Reference: 3% rework, 60&nbsp;s response, 10 stoppages, 150&nbsp;s cycle. Both bars share the same scale.</p><details class="fx"><summary>Model assumptions and calculation</summary><p>Available time = 28,800&nbsp;s − stoppages × response time. Gross output = rounded down (available time ÷ cycle time). Good units = rounded down (gross output × (1 − rework rate)). Breaks, parallel stations, buffers and the time needed for rework are not modelled.</p></details></div></div></div></div></div>
-<div class="pnav"><a class="btn o" href="../#projects">All projects</a><a class="btn" href="production-planning.html">Next project: Industrial Production Planning</a></div>
-</div></section>
-</main>
-<footer><div class="in"><span>© 2026 Jan Weber · This website uses no cookies and no tracking.</span><span><a href="../legal-notice.html">Legal notice</a><a href="../privacy.html">Privacy</a></span></div></footer>
-<script src="../../assets/main.js" defer></script>
-</body>
-</html>
+<header><div class="wrap bar">
+<a class="brand" href="../../en/index.html#top" aria-label="Jan Weber · Home"><img src="../../assets/jw.svg" width="52" height="34" alt="">Jan Weber</a>
+<nav id="menu" aria-label="Main navigation"><a href="../index.html#about">Profile</a><a href="../index.html#experience">Background</a><a href="../index.html#practice">Practice</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a></nav>
+<div class="tools"><div class="langs"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5q-8 9.5 0 19 8-9.5 0-19Z"/></svg> <a href="../../projekte/produktionssimulation.html" lang="de" hreflang="de" aria-label="Deutsch" >DE</a><span></span><a href="../../en/projects/production-simulation.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a></div>
+<button type="button" class="themeSwitch" aria-label="Switch to light mode" hidden><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.8v2.1M12 20.1v2.1M1.8 12H4M20 12h2.2M4.75 4.75l1.5 1.5m11.5 11.5 1.5 1.5m0-14.5-1.5 1.5m-11.5 11.5-1.5 1.5"/></svg> <svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg></button>
+<a href="../../en/index.html#contact" class="btn small"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg> Contact</a>
+<button class="navToggle" aria-expanded="false" aria-label="Menu" aria-controls="menu"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header><main class="wrap detail" id="main">
+                <a class="return" href="../../en/index.html#projects"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg> All projects</a>
+                <div class="projectHero"><div><p class="eyebrow">Master’s project</p><h1>Simulating an assembly cell</h1></div><div class="pic pic2"></div></div>
+                <div class="split content"><article>
+<h2>Less rework or a faster response?</h2>
+<p>A disruption interrupts assembly and some parts require rework. I wanted to understand how these two factors affect throughput and the share of units passing inspection the first time.</p>
+<h3>My contribution</h3>
+<p>I calculated performance metrics from an Excel simulation of an assembly cell, charted the scenarios and interpreted the results. I used two-way analysis of variance (ANOVA) to examine the effects of rework rate, response time to an Andon signal and their interaction.</p>
+<h3>A practical question</h3>
+<p>Does the line stop while staff respond? Only then can that time be counted directly as lost production time. I would check the actual sequence of events before prioritising a change.</p>
+<details><summary>Model assumptions and calculation</summary><p>Assumptions are eight net hours, eight full stops and 120 seconds per unit. Downtime equals eight times the response time. Divide available seconds by 120 and round down to get complete cycles. Multiply by first pass yield to estimate units passing at the first attempt. Rework is separate and no units are scrapped.</p></details></article>
+                <aside class="bench"><p class="eyebrow">Interactive example</p>
+<h2>Compare a shift</h2>
+<p>Eight hours, eight stops and a 120-second cycle. Adjust the two factors below.</p>
+<label for="rate">Rework rate <output for="rate" id="rVal"></output></label>
+<input id="rate" type="range" min="0" max="15" step="1" value="3">
+<label for="time">Response per stop <output for="time" id="tVal"></output></label>
+<input id="time" type="range" min="0" max="240" step="15" value="60">
+<div class="model" aria-live="polite"><strong>Expected first-pass units</strong>
+<div class="scale">Baseline <b id="ref"></b></div><div class="track"><i id="refBar"></i></div>
+<div class="scale">Scenario <b id="alt"></b></div><div class="track"><i id="altBar"></i></div>
+<p id="values"></p></div>
+<button class="reset" id="reset"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg> Reset</button>
+<small>Illustrative model using expected values. Baseline of 3% and 60 s. No original project results or operational data.</small></aside></div>
+                <div class="next"><span>Next project</span><a href="../../en/projects/production-planning.html">Planning an assembly area</a></div>
+                </main>
+<footer id="contact"><div class="wrap">
+<div class="talk">
+<div><p class="eyebrow">Contact</p><h2>Let’s get in touch.</h2>
+<p>I’m looking for a role in process or quality engineering, ideally with a focus on digital manufacturing.</p><p class="exchange">Working on digital inspection reports or assembly planning? I’d also be glad to exchange ideas.</p><p class="location"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Stuttgart region · Open to relocating within Germany or to German-speaking Switzerland</p></div>
+<div class="addresses"><div class="email"><a href="mailto:janweber1993@yahoo.de">janweber1993@yahoo.de</a><button type="button" class="copy" aria-label="Copy email address" title="Copy address"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4c0-1-.8-2-2-2H5a3 3 0 0 0-3 3v9c0 1 .8 2 2 2h1"/></svg></button><span id="copied" role="status"></span></div>
+<div class="social"><a href="https://www.linkedin.com/in/janweber1993/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path stroke-width="2.4" d="M7 10.5V17M11 10.5V17M11 13a3 3 0 0 1 6 0v4M7 7h.01"/></svg> LinkedIn</a><a href="../../assets/CV-Jan-Weber-EN.pdf" download><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h6"/></svg> CV (PDF)</a></div></div>
+</div><div class="bottom"><span>© 2026 Jan Weber</span><a href="../../impressum.html" rel="noreferrer">Legal notice (DE)</a><a href="../../en/privacy.html">Privacy &amp; images</a><a href="#top">Back to top</a></div></div></footer>
+</body></html>
