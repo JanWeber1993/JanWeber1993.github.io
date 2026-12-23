@@ -401,3 +401,10 @@ details.tl summary:after,details.tl[open] summary:after{content:none}
 .message .sent.failed{color:#ffb4a0}
 @media(max-width:560px){.message{grid-template-columns:minmax(0,1fr)}}
 .reach #copied{top:-1.7rem;left:auto;right:0}
+
+/* Zeile unter dem Spruch */
+.heroText>.motto{margin-block:1.1rem 0;font-size:clamp(1.15rem,1.6vw,1.45rem);line-height:1.4;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.heroText>.motto+p{margin-top:.8rem}
+@media(min-width:1400px){:lang(en) .heroText h1{font-size:min(5.03vw,4.7rem)}}
+.facts p{hyphens:auto;overflow-wrap:anywhere}
+.facts strong{hyphens:none}
