@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
 <title>Jan Weber | Qualität und Prozesse in der Produktion</title>
-<meta name="description" content="Jan Weber, Maschinenbautechniker mit Erfahrung aus Serienmontage und Qualitätsprüfung bei Porsche. Qualität, Prozessanalyse und digitale Produktion in drei Projekten.">
+<meta name="description" content="Jan Weber, Maschinenbautechniker mit Erfahrung aus Serienmontage und Qualitätsprüfung bei Porsche. Qualität, Prozessanalyse und digitale Produktion in vier Projekten.">
 <link rel="canonical" href="https://janweber1993.github.io/">
 <link rel="alternate" hreflang="de" href="https://janweber1993.github.io/"><link rel="alternate" hreflang="en" href="https://janweber1993.github.io/en/">
 <meta property="og:type" content="website"><meta property="og:title" content="Jan Weber | Qualität und Prozesse in der Produktion"><meta property="og:description" content="Prozessoptimierung, Qualitätsmanagement und digitale Produktion. Verfügbar ab Mitte April 2027."><meta property="og:url" content="https://janweber1993.github.io/"><meta property="og:image" content="https://janweber1993.github.io/assets/vorschau.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -15,7 +15,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/jw.svg">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jan Weber", "url": "https://janweber1993.github.io/", "image": "https://janweber1993.github.io/assets/jan-weber-2026.webp", "sameAs": ["https://www.linkedin.com/in/janweber1993/"], "worksFor": {"@type": "Organization", "name": "Porsche AG"}, "address": {"@type": "PostalAddress", "addressRegion": "Baden-Württemberg", "addressCountry": "DE"}, "knowsLanguage": ["de", "en"]}</script>
 </head>
 <body id="top">
@@ -36,8 +36,8 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
   <div class="who"><img src="assets/jan-weber-2026.webp" width="72" height="72" alt="Porträt von Jan Weber"><p><strong>Jan Weber</strong>Staatlich geprüfter Maschinenbautechniker<br>Masterstudium Digital Business Management and Engineering</p></div>
   <h1><span class="word">Engineering</span> <span class="rest">mit Praxisblick.</span></h1>
   <div class="car" id="car">
-    <img class="night" src="assets/teil-nacht.webp" width="1536" height="800" alt="">
-    <img class="day" src="assets/teil-tag.webp" width="1536" height="800" alt="Getriebe, das von einer blauen technischen Zeichnung in ein fertiges Bauteil aus Metall übergeht">
+    <img class="night" src="assets/linie-nacht.webp" width="1536" height="800" alt="">
+    <img class="day" src="assets/linie-tag.webp" width="1536" height="800" alt="Montagelinie mit Roboterarm und Prüfkamera, die von einer blauen technischen Zeichnung in die fertige Anlage übergeht">
     <canvas id="gl" aria-hidden="true"></canvas>
   </div>
   <p class="motto"><span>Prozessoptimierung</span> <span>Qualitätsmanagement</span> <span>Digitale Produktion</span></p>
@@ -78,7 +78,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
 </div></section>
 
 <section class="projects" id="projekte"><div class="wrap">
-  <h2>Drei Projekte zum Ausprobieren</h2>
+  <h2>Vier Projekte zum Ausprobieren</h2>
 
   <div class="cards">
   <article class="card" id="projekt-1">
@@ -163,6 +163,32 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
       <div><h4>Was wir erarbeitet haben</h4><p><b>Montage:</b> Ein Wasserkocher braucht gut vier Minuten. Mehr als die Hälfte davon entfällt auf Arbeitsschritt 3, deshalb arbeiten dort vier Personen parallel.</p><p><b>Termine:</b> Von der Bestellung bis zur montierten Anlage vergehen 58 Arbeitstage. Der Container hat 16 Tage Puffer, die Bauteile haben keinen.</p><p><b>Kosten:</b> Die Kalkulation des Teams blieb einschließlich 15&nbsp;% Gewinn unter dem Budget.</p></div></div></div></details>
     <p class="shut"><button type="button">Projekt schließen</button></p>
   </div></div>
+  <article class="card" id="projekt-4">
+    <img src="assets/projekt-4.webp" width="1024" height="508" loading="lazy" alt="Messwerte als Punkte zwischen zwei Toleranzgrenzen, einige liegen darüber">
+    <div class="lead"><p class="kind">KI-gestütztes Lernprojekt</p><h3>Analyse von Prüfdaten</h3>
+      <p>Woran erkennt man, dass eine Linie aus dem Ruder läuft? Das Beispiel wertet 500 simulierte Prüfungen aus.</p>
+      <p class="key">Eine Verschiebung um 0,35&nbsp;mm reicht für 22 Teile außerhalb der Toleranz.</p>
+      <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-4" data-open="Daten auswerten">Daten auswerten</button></div>
+  </article>
+  <div class="panel" id="panel-4" role="region" aria-labelledby="projekt-4" hidden><div class="body">
+    <div class="bench data">
+      <div class="ask"><h4>Montagelinie</h4><div class="seg" id="line" role="group" aria-label="Montagelinie"></div>
+        <h4>Zeitraum</h4><div class="seg" id="phase" role="group" aria-label="Zeitraum"></div>
+        <p class="big" aria-live="polite"><strong id="fpy"></strong> direkt bestanden<br><span id="fpy-say"></span></p></div>
+      <div class="ask"><div class="seg" id="chart" role="group" aria-label="Darstellung"></div>
+        <div class="plot" id="dots-box"><svg id="dots" role="img" aria-label="Spaltmaße in Prüfreihenfolge mit den Toleranzgrenzen 3,0 und 4,0 Millimeter. Auf Linie B liegen die Werte im ersten Zeitraum deutlich höher als im zweiten."></svg></div>
+        <div id="pareto-box" hidden><ol class="bars" id="pareto"></ol><p class="sum">Anzahl der Fehler, in Klammern der aufsummierte Anteil</p></div></div>
+      <small>Simulierte Daten, keine Werksdaten. Die Verschiebung auf Linie B ist absichtlich eingebaut. Toleranz 3,0 bis 4,0&nbsp;mm, Werte außerhalb sind rot. Ppk zeigt, wie viel Abstand die Messwerte zur näheren Toleranzgrenze haben.</small>
+    </div>
+    <details class="soft"><summary>Ganzes Projekt lesen</summary><div class="body"><div class="cols">
+      <div><h4>Worum es geht</h4><p>Eine Fehlerquote allein sagt noch nicht, wo man suchen muss. Das Beispiel trennt deshalb nach Linie und Zeitraum und zeigt Messwerte und Fehlerarten nebeneinander. Es ist ein Lernprojekt, die technische Umsetzung ist mit KI-Unterstützung entstanden.</p>
+      <h4>So wird gerechnet</h4><p><b>First Pass Yield (FPY):</b> bestandene Erstprüfungen geteilt durch alle Erstprüfungen. Linie B, Zeitraum 1: 98 / 125 = 78,4&nbsp;%.</p><p><b>Pp:</b> Toleranzbreite geteilt durch 6 Standardabweichungen. 1,0 / (6 × 0,171) = 0,97.</p><p><b>Ppk:</b> Abstand des Mittelwerts zur näheren Grenze geteilt durch 3 Standardabweichungen. (4,0 − 3,848) / (3 × 0,171) = 0,30.</p><p>Pro Teil zählt höchstens ein Fehler. Ein Spaltmaß außerhalb der Toleranz hat Vorrang.</p></div>
+      <div><h4>Was die Daten zeigen</h4><p><b>Linie B liegt im ersten Zeitraum zu hoch.</b> Der Mittelwert beträgt 3,85 statt rund 3,5&nbsp;mm. 22 der 27 fehlerhaften Teile haben ein zu großes Spaltmaß.</p><p><b>Die Streuung ist nicht das Hauptproblem.</b> Pp ist im ersten Zeitraum auf beiden Linien gleich, nur Ppk fällt auf 0,30. Das spricht für eine verschobene Lage.</p><p><b>Im zweiten Zeitraum ist die Verschiebung weg.</b> Der FPY steigt auf 90,4&nbsp;%.</p>
+      <h4>Was ich als Nächstes prüfen würde</h4><p>Zuerst das Messsystem und den Anschlag, mit Vergleichsmessungen an derselben Stelle. Danach Vorrichtung und Teilechargen beider Linien.</p>
+      <h4>Grenzen</h4><p>Die Daten sind erfunden und belegen keine Verbesserung in einem echten Werk. Bei verschobenem Mittelwert oder gemischten Linien sagen Pp und Ppk nichts über einen stabilen Prozess aus.</p>
+      <p><a href="assets/pruefdaten.zip" download>Daten mit Python- und SQL-Auswertung herunterladen (ZIP)</a></p></div></div></div></details>
+    <p class="shut"><button type="button">Projekt schließen</button></p>
+  </div></div>
   </div>
 </div></section>
 
@@ -243,7 +269,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
     <small>Ihre Nachricht geht über den Formulardienst Web3Forms an mein Postfach. Mehr dazu unter <a href="datenschutz.html#formular">Datenschutz</a>.</small></form>
   <p class="end"><span>© 2026 Jan Weber</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz &amp; Bilder</a><a href="#top">Nach oben</a></p>
 </div></footer>
-<script src="assets/app.js?v=13"></script>
-<script src="assets/licht.js?v=13"></script>
+<script src="assets/app.js?v=14"></script>
+<script src="assets/licht.js?v=14"></script>
 </body>
 </html>
