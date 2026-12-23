@@ -78,7 +78,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
 </div></section>
 
 <section class="projects" id="projekte"><div class="wrap">
-  <h2>Four projects to try out</h2>
+  <h2>Projects to try out</h2>
 
   <div class="cards">
   <article class="card" id="projekt-1">

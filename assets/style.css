@@ -324,6 +324,11 @@ form .btn{justify-self:start;margin-top:0.875rem}
 @media(min-width:1001px) and (min-aspect-ratio:5/4){.card>img{height:clamp(5.5rem,91.6svh - 33.4rem,24rem)}}
 @media(min-width:1001px) and (max-width:1199px) and (min-aspect-ratio:5/4){.card>img{height:clamp(5.5rem,91.6svh - 37rem,24rem)}}
 
+/* Bei fünf oder sechs Projektkarten drei nebeneinander, sonst vier */
+@media(min-width:1001px){.cards:has(>.card:nth-of-type(5)):not(:has(>.card:nth-of-type(7))){grid-template-columns:repeat(3,1fr)}.picks button{hyphens:manual}}
+@media(min-width:1001px) and (max-width:1199px){.projects:has(.card:nth-of-type(5)) .picks button{padding-inline:.375rem;font-size:.875rem}}
+@media(min-width:1001px) and (max-width:1399px){.projects:has(.card:nth-of-type(6)) .picks{gap:4px}.projects:has(.card:nth-of-type(6)) .picks button{padding-inline:.375rem;font-size:.875rem}}
+
 /* Assistent für Abweichungsmeldungen */
 .assist textarea,.assist input{width:100%;min-height:2.75rem;padding:.5rem .75rem;border:1px solid #6b7583;border-radius:4px;background:var(--card)}
 .assist textarea{resize:vertical;font-size:1.1875rem;line-height:1.35}
