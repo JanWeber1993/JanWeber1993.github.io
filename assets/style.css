@@ -1,5 +1,5 @@
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-/* Stahl = Praxis und Beruf, Blau = Theorie und Bildung, wie im Titelbild. Rot nur als kleiner Hinweis (Dichtring, Laser, Abweichung). */
+/* Stahl = Praxis und Beruf, Blau = Theorie und Bildung, wie im Titelbild. Rot nur als kleiner Hinweis (Laser, Abweichung). */
 :root{--bluef:#2867e8;--field:#4574b9;
   --g:max(16px,4vw,(100vw - 165rem)/2)}
 /* Beide Ansichten mit festen Farben. "only light" verhindert, dass ein erzwungener Dunkelmodus im Browser die helle Ansicht wieder abdunkelt. */
@@ -174,7 +174,7 @@ details.up>summary::after{transform:rotate(225deg) translate(-3px,-3px)}
 .skills .r{background:#465365}.skills .b{background:var(--field)}.skills .s{background:var(--slate)}
 .skills h3{font-size:clamp(1.4375rem,2.1vw,1.8125rem);min-height:2.1em;margin-bottom:1.125rem}.skills ul{display:grid;gap:0.625rem}
 
-/* Kontakt: rote Lichtleiste, wie der Dichtring im Titelbild */
+/* Kontakt: rote Lichtleiste, ruhiger Abschluss der Seite */
 footer{background:var(--deep);color:var(--ink);position:relative;overflow:hidden}
 .glow{height:3px;margin:clamp(56px,7vw,96px) max(16px,4vw) 0;border-radius:4px;background:linear-gradient(#ff9aa3,#ff1f37 40%,#d80a22);box-shadow:0 0 12px 1px #ff1f3777,0 0 50px 8px #cf0f2833}
 footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem clamp(1.75rem,6vw,6rem);padding-block:clamp(3.5rem,6vw,5.5rem) 2rem}
@@ -316,3 +316,10 @@ form .btn{justify-self:start;margin-top:0.875rem}
 
 /* Drittes Projekt: Zeichnung und Balken richten sich nach der Bildschirmhöhe */
 @media(min-width:1001px) and (min-aspect-ratio:5/4){#cad{height:clamp(17.5rem,100svh - 27rem,36rem);max-height:none}.cad .ask img{aspect-ratio:auto;height:clamp(8.5rem,100svh - 36.5rem,24rem)}.bars div{height:clamp(1.25rem,3.2svh,2.25rem)}}
+
+/* Viertes Projekt und vier Karten nebeneinander */
+.sum{margin-top:.75rem;font-size:.9375rem;color:var(--mut)}
+@media(min-width:701px){#pareto li{grid-template-columns:6.5em 1fr 6em}}
+@media(min-width:1001px){.cards{grid-template-columns:repeat(4,1fr);gap:1rem}.lead{padding-inline:1.125rem}.card h3{font-size:clamp(1.25rem,1.6vw,1.5rem)}.picks button{padding-inline:.625rem}}
+@media(min-width:1001px) and (min-aspect-ratio:5/4){.card>img{height:clamp(5.5rem,91.6svh - 33.4rem,24rem)}}
+@media(min-width:1001px) and (max-width:1199px) and (min-aspect-ratio:5/4){.card>img{height:clamp(5.5rem,91.6svh - 37rem,24rem)}}

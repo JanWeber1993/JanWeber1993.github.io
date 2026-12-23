@@ -15,7 +15,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
 </script>
 <link rel="icon" type="image/svg+xml" href="../assets/jw.svg">
 <link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=13">
+<link rel="stylesheet" href="../assets/style.css?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jan Weber", "url": "https://janweber1993.github.io/", "image": "https://janweber1993.github.io/assets/jan-weber-2026.webp", "sameAs": ["https://www.linkedin.com/in/janweber1993/"], "worksFor": {"@type": "Organization", "name": "Porsche AG"}, "address": {"@type": "PostalAddress", "addressRegion": "Baden-Württemberg", "addressCountry": "DE"}, "knowsLanguage": ["de", "en"]}</script>
 </head>
 <body id="top">
@@ -36,8 +36,8 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
   <div class="who"><img src="../assets/jan-weber-2026.webp" width="72" height="72" alt="Portrait of Jan Weber"><p><strong>Jan Weber</strong>State-certified mechanical engineering technician<br>Master’s programme in Digital Business Management and Engineering</p></div>
   <h1><span class="word">Engineering</span> <span class="rest">with hands-on insight.</span></h1>
   <div class="car" id="car">
-    <img class="night" src="../assets/teil-nacht.webp" width="1536" height="800" alt="">
-    <img class="day" src="../assets/teil-tag.webp" width="1536" height="800" alt="Gearbox transitioning from a blue technical drawing to a finished metal component">
+    <img class="night" src="../assets/linie-nacht.webp" width="1536" height="800" alt="">
+    <img class="day" src="../assets/linie-tag.webp" width="1536" height="800" alt="Assembly line with robot arm and inspection camera transitioning from a blue technical drawing to the finished system">
     <canvas id="gl" aria-hidden="true"></canvas>
   </div>
   <p class="motto"><span>Process optimisation</span> <span>Quality management</span> <span>Digital production</span></p>
@@ -78,7 +78,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
 </div></section>
 
 <section class="projects" id="projekte"><div class="wrap">
-  <h2>Three projects to try out</h2>
+  <h2>Four projects to try out</h2>
 
   <div class="cards">
   <article class="card" id="projekt-1">
@@ -163,6 +163,32 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
       <div><h4>What we produced</h4><p><b>Assembly:</b> One kettle takes just over four minutes. More than half of that is step 3, which is why four people work there in parallel.</p><p><b>Schedule:</b> It takes 58 working days from ordering to the installed line. The container has 16 days of slack, the parts have none.</p><p><b>Cost:</b> Including a 15% profit margin, the team’s calculation stayed below the budget.</p></div></div></div></details>
     <p class="shut"><button type="button">Close project</button></p>
   </div></div>
+  <article class="card" id="projekt-4">
+    <img src="../assets/projekt-4.webp" width="1024" height="508" loading="lazy" alt="Measurements as dots between two tolerance limits, some of them above">
+    <div class="lead"><p class="kind">AI-assisted learning project</p><h3>Inspection data analysis</h3>
+      <p>How can you tell that a line is drifting? This example analyses 500 simulated inspections.</p>
+      <p class="key">A shift of 0.35&nbsp;mm is enough to put 22 parts out of tolerance.</p>
+      <button type="button" class="btn line try" aria-expanded="false" aria-controls="panel-4" data-open="Analyse the data">Analyse the data</button></div>
+  </article>
+  <div class="panel" id="panel-4" role="region" aria-labelledby="projekt-4" hidden><div class="body">
+    <div class="bench data">
+      <div class="ask"><h4>Assembly line</h4><div class="seg" id="line" role="group" aria-label="Assembly line"></div>
+        <h4>Period</h4><div class="seg" id="phase" role="group" aria-label="Period"></div>
+        <p class="big" aria-live="polite"><strong id="fpy"></strong> passed first time<br><span id="fpy-say"></span></p></div>
+      <div class="ask"><div class="seg" id="chart" role="group" aria-label="Chart"></div>
+        <div class="plot" id="dots-box"><svg id="dots" role="img" aria-label="Gap readings in inspection order with tolerance limits of 3.0 and 4.0 millimetres. On line B, readings are clearly higher in the first period than in the second."></svg></div>
+        <div id="pareto-box" hidden><ol class="bars" id="pareto"></ol><p class="sum">Number of defects, cumulative share in brackets</p></div></div>
+      <small>Simulated data, not factory data. The shift on line B was built in on purpose. Tolerance 3.0 to 4.0&nbsp;mm, readings outside are red. Ppk shows how much room the readings have to the nearer tolerance limit.</small>
+    </div>
+    <details class="soft"><summary>Read the full project</summary><div class="body"><div class="cols">
+      <div><h4>What it is about</h4><p>A defect rate alone does not tell you where to look. This example therefore separates lines and periods and shows readings alongside defect types. It is a learning project, and the technical implementation was created with AI assistance.</p>
+      <h4>How it is calculated</h4><p><b>First pass yield (FPY):</b> first inspections passed divided by all first inspections. Line B, period 1: 98 / 125 = 78.4%.</p><p><b>Pp:</b> tolerance width divided by 6 standard deviations. 1.0 / (6 × 0.171) = 0.97.</p><p><b>Ppk:</b> distance from the mean to the nearer limit divided by 3 standard deviations. (4.0 − 3.848) / (3 × 0.171) = 0.30.</p><p>Each part counts with one defect at most. A gap outside the tolerance takes priority.</p></div>
+      <div><h4>What the data show</h4><p><b>Line B runs too high in the first period.</b> The mean is 3.85 instead of around 3.5&nbsp;mm. In 22 of the 27 rejected parts, the gap is too large.</p><p><b>Spread is not the main problem.</b> In the first period, Pp is the same on both lines, only Ppk drops to 0.30. That points to a shifted mean.</p><p><b>In the second period the shift is gone.</b> FPY rises to 90.4%.</p>
+      <h4>What I would check next</h4><p>First the gauge and the fixture stop, with repeat readings at the same point. Then the fixtures and part batches of both lines.</p>
+      <h4>Limitations</h4><p>The data are made up and do not prove any improvement in a real plant. With a shifted mean or mixed lines, Pp and Ppk say nothing about a stable process.</p>
+      <p><a href="../assets/pruefdaten.zip" download>Download the data with Python and SQL analysis (ZIP)</a></p></div></div></div></details>
+    <p class="shut"><button type="button">Close project</button></p>
+  </div></div>
   </div>
 </div></section>
 
@@ -243,7 +269,7 @@ try { const m = localStorage.getItem('jw.light'); if (m) document.documentElemen
     <small>Your message reaches my inbox via the form service Web3Forms. See <a href="../en/privacy.html#form">Privacy</a> for details.</small></form>
   <p class="end"><span>© 2026 Jan Weber</span><a href="../en/legal-notice.html">Legal notice</a><a href="../en/privacy.html">Privacy &amp; images</a><a href="#top">Back to top</a></p>
 </div></footer>
-<script src="../assets/app.js?v=13"></script>
-<script src="../assets/licht.js?v=13"></script>
+<script src="../assets/app.js?v=14"></script>
+<script src="../assets/licht.js?v=14"></script>
 </body>
 </html>

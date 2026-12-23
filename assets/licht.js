@@ -28,13 +28,15 @@ knob.addEventListener('click', () => {
   mine.finished.finally(() => { if (wave === mine) wave = null; });
 });
 
+// Bereich, in dem die Zeichnung ins fertige Bild übergeht, von links nach rechts
+const edge = root.dataset.fassung === 'auto' ? ['.31', '.45', '.35', '.44'] : ['.21', '.30', '.22', '.29'];
 const FRAG = `precision mediump float;varying vec2 v;uniform sampler2D N,D,M;uniform float L,day;
 void main(){
   vec4 n=texture2D(N,v),d=texture2D(D,v);
   float solid=smoothstep(.93,1.,n.a)*smoothstep(.93,1.,d.a);
   vec4 m=texture2D(M,v);                            // r: Umriss des Bauteils, g: weiche Helligkeit
-  float lum=m.g,k=smoothstep(.31,.45,v.x);          // k: Übergang von der Zeichnung zum Metall
-  float front=m.r*(1.-k), body=solid*smoothstep(.35,.44,v.x); solid*=k;
+  float lum=m.g,k=smoothstep(${edge[0]},${edge[1]},v.x);          // k: Übergang von der Zeichnung zum Metall
+  float front=m.r*(1.-k), body=solid*smoothstep(${edge[2]},${edge[3]},v.x); solid*=k;
   float u=v.x+(v.y-.5)*.3+(mix(.62,lum,k)-.5)*.24-L;           // helle Flächen krümmen die Spiegelung
   float glow=exp(-u*u/.009), wide=exp(-u*u/.05);     // ein weicher Schimmer: heller Kern, breiter Auslauf
   float gloss=smoothstep(.10,.50,lum);               // Schrauben und Schatten bleiben dunkel
@@ -91,7 +93,7 @@ function tick(now) {
   paint();
   requestAnimationFrame(tick);
 }
-const form = new Image(); form.src = new URL(document.documentElement.dataset.fassung === 'auto' ? 'automotive/car-form.webp' : 'teil-form.webp', document.currentScript.src);
+const form = new Image(); form.src = new URL(document.documentElement.dataset.fassung === 'auto' ? 'automotive/car-form.webp' : 'linie-form.webp', document.currentScript.src);
 const imgs = [...box.querySelectorAll('img'), form];
 Promise.all(imgs.map(i => i.decode())).then(() => {
   if (!start(imgs) || still) return;
